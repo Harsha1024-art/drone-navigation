@@ -1,0 +1,91 @@
+budget,algorithm,family,seed,seconds,found
+full budget,A*,0,1,0.048054500002763234,True
+full budget,A*,0,2,0.0521077910088934,True
+full budget,A*,0,3,0.0482437500031665,True
+full budget,A*,0,4,0.04687316699710209,True
+full budget,A*,0,5,0.04495966699323617,True
+full budget,A*,1,1,0.04836333400453441,True
+full budget,A*,1,2,0.04324875000747852,True
+full budget,A*,1,3,0.04265270799805876,True
+full budget,A*,1,4,0.043560584002989344,True
+full budget,A*,1,5,0.04244845900393557,True
+full budget,A*,2,1,0.04526220899424516,True
+full budget,A*,2,2,0.04397654099739157,True
+full budget,A*,2,3,0.040042667009402066,True
+full budget,A*,2,4,0.036216417007381096,True
+full budget,A*,2,5,0.055891417010570876,True
+full budget,RRT,0,1,0.01743975000863429,True
+full budget,RRT,0,2,0.0032249590003630146,True
+full budget,RRT,0,3,0.002956040989374742,True
+full budget,RRT,0,4,0.001446958995074965,True
+full budget,RRT,0,5,0.0013058749900665134,True
+full budget,RRT,1,1,0.0049121670017484576,True
+full budget,RRT,1,2,0.0034582079970277846,True
+full budget,RRT,1,3,0.002936624994617887,True
+full budget,RRT,1,4,0.0014079579996177927,True
+full budget,RRT,1,5,0.0013962910015834495,True
+full budget,RRT,2,1,0.002208916994277388,True
+full budget,RRT,2,2,0.0031238340015988797,True
+full budget,RRT,2,3,0.0038147500017657876,True
+full budget,RRT,2,4,0.0026538750098552555,True
+full budget,RRT,2,5,0.0019301660067867488,True
+full budget,RRT*,0,1,0.3953336249978747,True
+full budget,RRT*,0,2,0.3628438329906203,True
+full budget,RRT*,0,3,0.36468633299227804,True
+full budget,RRT*,0,4,0.3563034169928869,True
+full budget,RRT*,0,5,0.3405567500012694,True
+full budget,RRT*,1,1,0.34688945800007787,True
+full budget,RRT*,1,2,0.34642804200120736,True
+full budget,RRT*,1,3,0.35182874999009073,True
+full budget,RRT*,1,4,0.3542985829990357,True
+full budget,RRT*,1,5,0.38066416699439287,True
+full budget,RRT*,2,1,0.3840945839911001,True
+full budget,RRT*,2,2,0.38493904200731777,True
+full budget,RRT*,2,3,0.38711095800681505,True
+full budget,RRT*,2,4,0.37021095798991155,True
+full budget,RRT*,2,5,0.3713599580078153,True
+full budget,PPO-guided RRT*,0,1,0.12796679099847097,True
+full budget,PPO-guided RRT*,0,2,0.13047000000369735,True
+full budget,PPO-guided RRT*,0,3,0.12930229101039004,True
+full budget,PPO-guided RRT*,0,4,0.12904895799874794,True
+full budget,PPO-guided RRT*,0,5,0.1291024170059245,True
+full budget,PPO-guided RRT*,1,1,0.126192165989778,True
+full budget,PPO-guided RRT*,1,2,0.1279463339888025,True
+full budget,PPO-guided RRT*,1,3,0.1302979169995524,True
+full budget,PPO-guided RRT*,1,4,0.1294875419989694,True
+full budget,PPO-guided RRT*,1,5,0.12865454101120122,True
+full budget,PPO-guided RRT*,2,1,0.12270145800721366,True
+full budget,PPO-guided RRT*,2,2,0.12665062499581836,True
+full budget,PPO-guided RRT*,2,3,0.12690437500714324,True
+full budget,PPO-guided RRT*,2,4,0.12175166700035334,True
+full budget,PPO-guided RRT*,2,5,0.11893925000913441,True
+500 iterations,RRT*,0,1,0.02900991700880695,True
+500 iterations,RRT*,0,2,0.02913187500962522,True
+500 iterations,RRT*,0,3,0.02967108300072141,True
+500 iterations,RRT*,0,4,0.029385707995970733,True
+500 iterations,RRT*,0,5,0.03061604200047441,True
+500 iterations,RRT*,1,1,0.029907457996159792,True
+500 iterations,RRT*,1,2,0.029452958988258615,True
+500 iterations,RRT*,1,3,0.030305416992632672,True
+500 iterations,RRT*,1,4,0.02992287500819657,True
+500 iterations,RRT*,1,5,0.030452792008873075,True
+500 iterations,RRT*,2,1,0.029361334003624506,True
+500 iterations,RRT*,2,2,0.0287260420009261,True
+500 iterations,RRT*,2,3,0.02947925000626128,True
+500 iterations,RRT*,2,4,0.027936375001445413,True
+500 iterations,RRT*,2,5,0.028660625001066364,True
+500 iterations,PPO-guided RRT*,0,1,0.04788137499417644,True
+500 iterations,PPO-guided RRT*,0,2,0.047962500000721775,True
+500 iterations,PPO-guided RRT*,0,3,0.046634458005428314,True
+500 iterations,PPO-guided RRT*,0,4,0.045810916999471374,True
+500 iterations,PPO-guided RRT*,0,5,0.04643099999520928,True
+500 iterations,PPO-guided RRT*,1,1,0.04695733399421442,True
+500 iterations,PPO-guided RRT*,1,2,0.046523208991857246,True
+500 iterations,PPO-guided RRT*,1,3,0.04575895800371654,True
+500 iterations,PPO-guided RRT*,1,4,0.04675850000057835,True
+500 iterations,PPO-guided RRT*,1,5,0.04608008300419897,True
+500 iterations,PPO-guided RRT*,2,1,0.04810091700346675,True
+500 iterations,PPO-guided RRT*,2,2,0.047614040988264605,True
+500 iterations,PPO-guided RRT*,2,3,0.04525866599578876,True
+500 iterations,PPO-guided RRT*,2,4,0.04537799999525305,True
+500 iterations,PPO-guided RRT*,2,5,0.045310542001971044,True

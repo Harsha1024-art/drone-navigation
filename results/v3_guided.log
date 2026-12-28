@@ -1,0 +1,6 @@
+arm / algorithm                                n reach clean contact-runs contact-steps  holds  path(m) plan(s) replan(s)/run fail
+none / RRT*                                  100    81    81            2           335    119    10.18   0.028          0.34   55
+random / PPO-guided RRT*                     100    73    71            2           153    100     9.82   0.042          0.47   98
+goal rule / PPO-guided RRT*                  100    77    75            6           458    118     9.80   0.095          1.07   54
+PPO, varied courses / PPO-guided RRT*        100    77    77            1             7     91     9.72   0.110          1.24   39
+71 s

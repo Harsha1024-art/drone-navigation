@@ -1,0 +1,42 @@
+{
+  "scene": "two moving aerial obstacles plus two static pillars",
+  "simulator": "MuJoCo 3.17.0",
+  "dt_s": 0.01,
+  "integration": "RK4",
+  "benchmark_seeds": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+  ],
+  "training_seed": 44,
+  "training_steps_each": 200000,
+  "training_alignment_reward": 0.04,
+  "models": {
+    "DQN": "models/dqn_seed_44.npz",
+    "PPO": "models/ppo_seed_44.npz"
+  },
+  "controller": "shared MuJoCo route/policy controller with fresh LiDAR scan, constant-velocity moving-obstacle tracks, safety hold gate",
+  "max_episode_steps": 1600,
+  "goal_tolerance_m": 0.38,
+  "planner_settings": {
+    "A*": "grid 0.5 m",
+    "RRT": "2500 iterations, 0.65 m step",
+    "RRT*": "3500 iterations, 0.65 m step, 1.25 m rewiring radius",
+    "PPO-guided RRT*": "1200 iterations, 0.65 m step, 1.25 m rewiring radius, 55% policy-guided proposals"
+  },
+  "dynamic_execution": "two moving obstacles follow seeded trajectories; planners use initial-pose collision snapshots and execute while obstacles move",
+  "raw_results": "results/six_method_benchmark.csv",
+  "limitations": [
+    "single scenario family",
+    "one training seed per learned policy",
+    "no repeat planner seed sweep",
+    "PPO direct controller has zero goal reaches in pilot"
+  ]
+}

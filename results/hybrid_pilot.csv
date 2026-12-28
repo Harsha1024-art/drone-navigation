@@ -1,0 +1,4 @@
+algorithm,seed,success,valid,waypoints,path_length_m,planning_time_s,ppo_guidance_fraction
+PPO-guided RRT*,1,True,True,15,11.63180392511793,1.436671417002799,0.55
+PPO-guided RRT*,7,True,True,16,11.136893600417388,1.39437354200345,0.55
+PPO-guided RRT*,19,True,True,13,11.75605210639512,1.4168629580017296,0.55

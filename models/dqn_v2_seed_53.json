@@ -1,0 +1,69 @@
+{
+  "label": "New macOS reconstruction checkpoint",
+  "command": "PYTHONPATH=src .venv/bin/python scripts/train_rl.py dqn --seed 53",
+  "config": {
+    "algorithm": "dqn",
+    "seed": 53,
+    "decisions": 200000,
+    "random_start": 0.5,
+    "gamma": 0.99,
+    "lr": 0.0003,
+    "entropy": 0.01,
+    "evals": 10,
+    "max_minutes": 30.0,
+    "tag": "v2"
+  },
+  "decisions_run": 200000,
+  "training_obstacle_seeds_inclusive": [
+    1000,
+    9999
+  ],
+  "validation_seeds": [
+    201,
+    202,
+    203,
+    204,
+    205,
+    206,
+    207,
+    208,
+    209,
+    210
+  ],
+  "families": [
+    0,
+    1,
+    2
+  ],
+  "policy_interval_ticks": 10,
+  "selection": "best validation clean reach, then reach, then return",
+  "selected": {
+    "decisions": 160000,
+    "sim_ticks_max": 1600000,
+    "episodes": 1181,
+    "train_return_last50": 15.403489140991056,
+    "train_reach_last50": 0.96,
+    "val_reach": 1.0,
+    "val_clean": 1.0,
+    "val_return": 17.653971931122452,
+    "wall_s": 548.8
+  },
+  "final": {
+    "decisions": 200000,
+    "sim_ticks_max": 2000000,
+    "episodes": 1524,
+    "train_return_last50": 15.455905151778763,
+    "train_reach_last50": 0.94,
+    "val_reach": 1.0,
+    "val_clean": 1.0,
+    "val_return": 17.635168751492333,
+    "wall_s": 667.4
+  },
+  "curve": "results/training/dqn_v2_seed_53.csv",
+  "sha256": {
+    "models/dqn_v2_seed_53.npz": "e882d24b0f644c8f4fb76207f92e688431cac193a10d46c664ef89bfdf649dc5",
+    "src/drone_nav/numpy_rl.py": "41ebe5e4978eae00cc18cfe9bac00af1dce454f63f4f60188d30ad7a9c21a308",
+    "src/drone_nav/nav_env.py": "78532c73493429d826e117a3c8422304ffc0acd81016925160680f730c2bc825",
+    "src/drone_nav/pilot.py": "bcea65d2949d22606c4b68ca74e3a7f1f9b01d12acae983fa84187a1ef3ea97e"
+  }
+}

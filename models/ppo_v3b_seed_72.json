@@ -1,0 +1,82 @@
+{
+  "label": "New macOS reconstruction checkpoint",
+  "command": ".venv/bin/python scripts/train_ppo_parallel.py --seed 72 --workers 5",
+  "config": {
+    "seed": 72,
+    "decisions": 2400000,
+    "workers": 5,
+    "rollout": 512,
+    "gamma": 0.99,
+    "lr": 0.0003,
+    "entropy": 0.01,
+    "width": 128,
+    "evals": 20,
+    "tag": "v3b"
+  },
+  "curriculum": "PPO on generated courses with parallel rollouts and a sparse-to-dense curriculum.\n\nCourse density is drawn from U(0, 1) for the first 30% of training, U(0.5, 1) up to 60%, and\nis then full on 3 episodes of 4. Validation always uses full-density courses 2001-2030.\n",
+  "decisions_run": 2401280,
+  "training_seeds_inclusive": [
+    10000,
+    99999
+  ],
+  "validation_seeds": [
+    2001,
+    2002,
+    2003,
+    2004,
+    2005,
+    2006,
+    2007,
+    2008,
+    2009,
+    2010,
+    2011,
+    2012,
+    2013,
+    2014,
+    2015,
+    2016,
+    2017,
+    2018,
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025,
+    2026,
+    2027,
+    2028,
+    2029,
+    2030
+  ],
+  "policy_interval_ticks": 10,
+  "selection": "best validation clean reach, then reach, then return",
+  "selected": {
+    "decisions": 1802240,
+    "train_return_last200": 10.00537201035221,
+    "train_reach_last200": 0.685,
+    "val_reach": 0.7666666666666667,
+    "val_clean": 0.7666666666666667,
+    "val_return": 11.032960726671018,
+    "wall_s": 1319.8
+  },
+  "final": {
+    "decisions": 2401280,
+    "train_return_last200": 10.857646780697193,
+    "train_reach_last200": 0.73,
+    "val_reach": 0.6666666666666666,
+    "val_clean": 0.6666666666666666,
+    "val_return": 9.831287022334088,
+    "wall_s": 2045.7
+  },
+  "curve": "results/training/ppo_v3b_seed_72.csv",
+  "sha256": {
+    "models/ppo_v3b_seed_72.npz": "c960808672524b1a5aff64dac52f0b577821cdce68820ef84982e65f7d075e90",
+    "src/drone_nav/numpy_rl.py": "c214d9db48fc91afa581aabb9dd93232e642ed533155cc82eaead9de2db37d98",
+    "src/drone_nav/nav_env.py": "549bad0c0377e2b7ec0040634d3be81a2811e2d53bae3c977a244b321a04931e",
+    "src/drone_nav/pilot.py": "465b08072a2b063ce8336abc217b998138cbf3dbd40553e5db02c305a9a30da9",
+    "src/drone_nav/layout.py": "3e004af2b87c39e3850e94e86859ea2926511d2d3d4c9c3e613cff0e8e4616c8"
+  }
+}

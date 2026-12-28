@@ -1,0 +1,170 @@
+{
+  "label": "New macOS reconstruction result; not from the unavailable Windows project",
+  "data_file": "results/v2_realtime.csv",
+  "command": "PYTHONPATH=src .venv/bin/python scripts/run_benchmark_v2.py realtime",
+  "case_defaults": {
+    "arm": "default",
+    "margin": 0.24,
+    "replan_period_s": null,
+    "obstacle_source": "truth",
+    "adoption": "improve",
+    "fresh_check": true,
+    "max_steps": 1600,
+    "random_start": false,
+    "vehicle": "point_force",
+    "range_gate": false,
+    "track_timeout_s": null,
+    "rrt_iterations": 2500,
+    "rrt_star_iterations": 3500,
+    "hybrid_iterations": 1200,
+    "hybrid_policy": "ppo",
+    "hybrid_ray_model": "approximate",
+    "dqn_model": "models/dqn_seed_44.npz",
+    "ppo_model": "models/ppo_seed_44.npz",
+    "policy_interval": 1,
+    "policy_mode": "argmax",
+    "perception": null
+  },
+  "config": {
+    "part": "realtime",
+    "arms": {
+      "replan, 500 iterations": {
+        "arm": "replan, 500 iterations",
+        "dqn_model": "models/dqn_v2_seed_53.npz",
+        "ppo_model": "models/ppo_v2_seed_53.npz",
+        "policy_interval": 10,
+        "policy_mode": "argmax",
+        "hybrid_ray_model": "analytic",
+        "margin": 0.65,
+        "replan_period_s": 1.0,
+        "rrt_star_iterations": 500,
+        "hybrid_iterations": 500
+      }
+    },
+    "selected_checkpoints": {
+      "ppo_mode": "argmax",
+      "rule": "best validation clean reach, then reach, then return, on seeds 201-210",
+      "candidates": {
+        "dqn": {
+          "models/dqn_v2_seed_51.npz": {
+            "decisions": 120000,
+            "sim_ticks_max": 1200000,
+            "episodes": 871,
+            "train_return_last50": 13.664691325877643,
+            "train_reach_last50": 0.76,
+            "val_reach": 1.0,
+            "val_clean": 1.0,
+            "val_return": 17.649180031610513,
+            "wall_s": 415.5
+          },
+          "models/dqn_v2_seed_52.npz": {
+            "decisions": 120000,
+            "sim_ticks_max": 1200000,
+            "episodes": 853,
+            "train_return_last50": 15.110822853710351,
+            "train_reach_last50": 0.88,
+            "val_reach": 1.0,
+            "val_clean": 1.0,
+            "val_return": 17.63406938635763,
+            "wall_s": 409.7
+          },
+          "models/dqn_v2_seed_53.npz": {
+            "decisions": 160000,
+            "sim_ticks_max": 1600000,
+            "episodes": 1181,
+            "train_return_last50": 15.403489140991056,
+            "train_reach_last50": 0.96,
+            "val_reach": 1.0,
+            "val_clean": 1.0,
+            "val_return": 17.653971931122452,
+            "wall_s": 548.8
+          }
+        },
+        "ppo": {
+          "models/ppo_v2_seed_51.npz": {
+            "decisions": 161792,
+            "sim_ticks_max": 1617920,
+            "episodes": 1313,
+            "train_return_last50": 15.882002202248444,
+            "train_reach_last50": 1.0,
+            "val_reach": 1.0,
+            "val_clean": 1.0,
+            "val_return": 17.654621113680303,
+            "wall_s": 504.3
+          },
+          "models/ppo_v2_seed_52.npz": {
+            "decisions": 161792,
+            "sim_ticks_max": 1617920,
+            "episodes": 1280,
+            "train_return_last50": 15.78967741743729,
+            "train_reach_last50": 0.98,
+            "val_reach": 1.0,
+            "val_clean": 1.0,
+            "val_return": 17.662062579073947,
+            "wall_s": 506.6
+          },
+          "models/ppo_v2_seed_53.npz": {
+            "decisions": 100352,
+            "sim_ticks_max": 1003520,
+            "episodes": 746,
+            "train_return_last50": 15.376954653931145,
+            "train_reach_last50": 0.94,
+            "val_reach": 1.0,
+            "val_clean": 1.0,
+            "val_return": 17.663350109706112,
+            "wall_s": 313.1
+          }
+        }
+      },
+      "dqn_model": "models/dqn_v2_seed_53.npz",
+      "ppo_model": "models/ppo_v2_seed_53.npz"
+    },
+    "families": [
+      0,
+      1,
+      2
+    ],
+    "seeds": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20
+    ]
+  },
+  "rows": 120,
+  "wall_time_s": 26.4,
+  "mujoco": "3.17.0",
+  "numpy": "2.5.5",
+  "machine": "arm64",
+  "sha256": {
+    "src/drone_nav/__init__.py": "a15cf231ffd99c90803b1dc769d90cf60c7a0b5c2cdbffdb735d3c2089812712",
+    "src/drone_nav/camera.py": "9f3a52a0edee551f653a282d0e392bd86e9a1ecd80c807a0a2722df423006a7b",
+    "src/drone_nav/experiment.py": "f07266691fbfd7b42f76d5426a10f39bc2eaa0dade59c87a1277c948305e4b11",
+    "src/drone_nav/nav_env.py": "78532c73493429d826e117a3c8422304ffc0acd81016925160680f730c2bc825",
+    "src/drone_nav/numpy_rl.py": "41ebe5e4978eae00cc18cfe9bac00af1dce454f63f4f60188d30ad7a9c21a308",
+    "src/drone_nav/perception.py": "2069041fc4121dd76e3ee4fa5846f9f3e119cf0f8926d9244e77784eb777ae73",
+    "src/drone_nav/pilot.py": "bcea65d2949d22606c4b68ca74e3a7f1f9b01d12acae983fa84187a1ef3ea97e",
+    "src/drone_nav/planning.py": "572b85ebe377d6b71ec281110343104e9441851c5bc8f5e2acbf345c2eb1f07f",
+    "src/drone_nav/replanning.py": "f022ddcb77920eac37b4b4ebcb2d9a958b149612aa252f672f3bfe748838bd3a",
+    "src/drone_nav/rl_env.py": "0b62b70e944bbc4d52b79c9f9dc0ad0223e11aa4d9f26eeaa022fedd3df505a7",
+    "src/drone_nav/scenario.py": "0dc8a4823111e06a8efa529d2e7484dba1b29281c2db67c2bf406effb8d018f9",
+    "src/drone_nav/vehicle.py": "cf4aed3131ef42c07e1db105c081854ef65c49b5d941b5d72cc7c543d988e7a9",
+    "models/uav_scene.xml": "d64f1adfec0a8a4302ada8379004098bda163939ec6070e384e36918e86eacd0"
+  }
+}

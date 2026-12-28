@@ -1,0 +1,86 @@
+{
+ "planners, clean": {
+  "original": 0.9225,
+  "chosen": 0.9825,
+  "difference": 0.06,
+  "ci95": [
+   0.03,
+   0.095
+  ]
+ },
+ "planners, contact runs": {
+  "original": 0.005,
+  "chosen": 0.005,
+  "difference": 0.0,
+  "ci95": [
+   -0.0075,
+   0.0075
+  ]
+ },
+ "A*": {
+  "original": 91,
+  "chosen": 97,
+  "gained": 7,
+  "lost": 1,
+  "exact_p": 0.0703,
+  "contact_runs": [
+   0,
+   0
+  ]
+ },
+ "RRT": {
+  "original": 93,
+  "chosen": 99,
+  "gained": 6,
+  "lost": 0,
+  "exact_p": 0.0312,
+  "contact_runs": [
+   1,
+   1
+  ]
+ },
+ "RRT*": {
+  "original": 92,
+  "chosen": 100,
+  "gained": 8,
+  "lost": 0,
+  "exact_p": 0.00781,
+  "contact_runs": [
+   0,
+   0
+  ]
+ },
+ "PPO-guided RRT*": {
+  "original": 93,
+  "chosen": 97,
+  "gained": 5,
+  "lost": 1,
+  "exact_p": 0.219,
+  "contact_runs": [
+   1,
+   1
+  ]
+ },
+ "DQN": {
+  "original": 15,
+  "chosen": 22,
+  "gained": 12,
+  "lost": 5,
+  "exact_p": 0.143,
+  "contact_runs": [
+   2,
+   3
+  ]
+ },
+ "PPO": {
+  "original": 53,
+  "chosen": 79,
+  "gained": 27,
+  "lost": 1,
+  "exact_p": 2.16e-07,
+  "contact_runs": [
+   2,
+   3
+  ]
+ }
+}

@@ -1,0 +1,7 @@
+guidance                                 100                   200                   400   (routes found, mean length on courses solved by all)
+none                      407/900    9.16m    674/900   10.18m    835/900   10.79m
+random                    242/900    9.16m    613/900   10.09m    814/900   10.58m
+goal rule                 385/900    8.75m    670/900    9.57m    821/900   10.02m
+PPO, original arena       218/900    8.95m    514/900    9.79m    772/900   10.42m
+PPO, varied courses       445/900    8.81m    681/900    9.51m    829/900   10.01m
+108 s

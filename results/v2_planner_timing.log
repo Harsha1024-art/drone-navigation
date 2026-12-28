@@ -1,0 +1,6 @@
+full budget      A*               mean 0.045 s  max 0.056 s  found 15/15
+full budget      RRT              mean 0.004 s  max 0.017 s  found 15/15
+full budget      RRT*             mean 0.367 s  max 0.395 s  found 15/15
+full budget      PPO-guided RRT*  mean 0.127 s  max 0.130 s  found 15/15
+500 iterations   RRT*             mean 0.029 s  max 0.031 s  found 15/15
+500 iterations   PPO-guided RRT*  mean 0.047 s  max 0.048 s  found 15/15

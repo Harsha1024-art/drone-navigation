@@ -1,0 +1,69 @@
+{
+  "label": "New macOS reconstruction checkpoint",
+  "command": "PYTHONPATH=src .venv/bin/python scripts/train_rl.py ppo --seed 53",
+  "config": {
+    "algorithm": "ppo",
+    "seed": 53,
+    "decisions": 200000,
+    "random_start": 0.5,
+    "gamma": 0.99,
+    "lr": 0.0003,
+    "entropy": 0.01,
+    "evals": 10,
+    "max_minutes": 30.0,
+    "tag": "v2"
+  },
+  "decisions_run": 200704,
+  "training_obstacle_seeds_inclusive": [
+    1000,
+    9999
+  ],
+  "validation_seeds": [
+    201,
+    202,
+    203,
+    204,
+    205,
+    206,
+    207,
+    208,
+    209,
+    210
+  ],
+  "families": [
+    0,
+    1,
+    2
+  ],
+  "policy_interval_ticks": 10,
+  "selection": "best validation clean reach, then reach, then return",
+  "selected": {
+    "decisions": 100352,
+    "sim_ticks_max": 1003520,
+    "episodes": 746,
+    "train_return_last50": 15.376954653931145,
+    "train_reach_last50": 0.94,
+    "val_reach": 1.0,
+    "val_clean": 1.0,
+    "val_return": 17.663350109706112,
+    "wall_s": 313.1
+  },
+  "final": {
+    "decisions": 200704,
+    "sim_ticks_max": 2007040,
+    "episodes": 1667,
+    "train_return_last50": 15.810875773549233,
+    "train_reach_last50": 1.0,
+    "val_reach": 1.0,
+    "val_clean": 1.0,
+    "val_return": 17.653542216856223,
+    "wall_s": 622.7
+  },
+  "curve": "results/training/ppo_v2_seed_53.csv",
+  "sha256": {
+    "models/ppo_v2_seed_53.npz": "def33bce196a3de97983872382321bc5b064bf0c7d574cd0447c1c8f1c067dfb",
+    "src/drone_nav/numpy_rl.py": "41ebe5e4978eae00cc18cfe9bac00af1dce454f63f4f60188d30ad7a9c21a308",
+    "src/drone_nav/nav_env.py": "78532c73493429d826e117a3c8422304ffc0acd81016925160680f730c2bc825",
+    "src/drone_nav/pilot.py": "bcea65d2949d22606c4b68ca74e3a7f1f9b01d12acae983fa84187a1ef3ea97e"
+  }
+}

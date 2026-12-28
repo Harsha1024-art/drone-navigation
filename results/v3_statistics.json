@@ -1,0 +1,427 @@
+{
+ "plan": "docs/v3_plan.md",
+ "planning": [
+  {
+   "budget": 100,
+   "guidance": "none",
+   "found_rate": 0.4522,
+   "found": 407,
+   "n": 900,
+   "mean_length_all_solved_m": 9.161,
+   "n_all_solved": 86,
+   "mean_seconds": 0.014,
+   "ppo_minus_this_found": 0.0422,
+   "ci95": [
+    0.0033,
+    0.0822
+   ],
+   "ppo_minus_this_length_m": -0.289,
+   "length_ci95": [
+    -0.5459,
+    -0.0373
+   ]
+  },
+  {
+   "budget": 100,
+   "guidance": "random",
+   "found_rate": 0.2689,
+   "found": 242,
+   "n": 900,
+   "mean_length_all_solved_m": 9.162,
+   "n_all_solved": 86,
+   "mean_seconds": 0.0173,
+   "ppo_minus_this_found": 0.2256,
+   "ci95": [
+    0.1856,
+    0.2645
+   ],
+   "ppo_minus_this_length_m": -0.277,
+   "length_ci95": [
+    -0.4546,
+    -0.106
+   ]
+  },
+  {
+   "budget": 100,
+   "guidance": "goal rule",
+   "found_rate": 0.4278,
+   "found": 385,
+   "n": 900,
+   "mean_length_all_solved_m": 8.753,
+   "n_all_solved": 86,
+   "mean_seconds": 0.0255,
+   "ppo_minus_this_found": 0.0667,
+   "ci95": [
+    0.0333,
+    0.1011
+   ],
+   "ppo_minus_this_length_m": 0.052,
+   "length_ci95": [
+    -0.0747,
+    0.1921
+   ]
+  },
+  {
+   "budget": 100,
+   "guidance": "PPO, original arena",
+   "found_rate": 0.2422,
+   "found": 218,
+   "n": 900,
+   "mean_length_all_solved_m": 8.945,
+   "n_all_solved": 86,
+   "mean_seconds": 0.0418,
+   "ppo_minus_this_found": 0.2522,
+   "ci95": [
+    0.21,
+    0.2944
+   ],
+   "ppo_minus_this_length_m": -0.124,
+   "length_ci95": [
+    -0.2846,
+    0.0373
+   ]
+  },
+  {
+   "budget": 100,
+   "guidance": "PPO, varied courses",
+   "found_rate": 0.4944,
+   "found": 445,
+   "n": 900,
+   "mean_length_all_solved_m": 8.808,
+   "n_all_solved": 86,
+   "mean_seconds": 0.0418
+  },
+  {
+   "budget": 200,
+   "guidance": "none",
+   "found_rate": 0.7489,
+   "found": 674,
+   "n": 900,
+   "mean_length_all_solved_m": 10.181,
+   "n_all_solved": 349,
+   "mean_seconds": 0.0295,
+   "ppo_minus_this_found": 0.0078,
+   "ci95": [
+    -0.0267,
+    0.0422
+   ],
+   "ppo_minus_this_length_m": -0.812,
+   "length_ci95": [
+    -1.0417,
+    -0.6003
+   ]
+  },
+  {
+   "budget": 200,
+   "guidance": "random",
+   "found_rate": 0.6811,
+   "found": 613,
+   "n": 900,
+   "mean_length_all_solved_m": 10.085,
+   "n_all_solved": 349,
+   "mean_seconds": 0.0354,
+   "ppo_minus_this_found": 0.0756,
+   "ci95": [
+    0.0422,
+    0.11
+   ],
+   "ppo_minus_this_length_m": -0.631,
+   "length_ci95": [
+    -0.8275,
+    -0.4415
+   ]
+  },
+  {
+   "budget": 200,
+   "guidance": "goal rule",
+   "found_rate": 0.7444,
+   "found": 670,
+   "n": 900,
+   "mean_length_all_solved_m": 9.575,
+   "n_all_solved": 349,
+   "mean_seconds": 0.0527,
+   "ppo_minus_this_found": 0.0122,
+   "ci95": [
+    -0.0156,
+    0.0389
+   ],
+   "ppo_minus_this_length_m": -0.096,
+   "length_ci95": [
+    -0.242,
+    0.0456
+   ]
+  },
+  {
+   "budget": 200,
+   "guidance": "PPO, original arena",
+   "found_rate": 0.5711,
+   "found": 514,
+   "n": 900,
+   "mean_length_all_solved_m": 9.788,
+   "n_all_solved": 349,
+   "mean_seconds": 0.0856,
+   "ppo_minus_this_found": 0.1856,
+   "ci95": [
+    0.1467,
+    0.2256
+   ],
+   "ppo_minus_this_length_m": -0.289,
+   "length_ci95": [
+    -0.4547,
+    -0.128
+   ]
+  },
+  {
+   "budget": 200,
+   "guidance": "PPO, varied courses",
+   "found_rate": 0.7567,
+   "found": 681,
+   "n": 900,
+   "mean_length_all_solved_m": 9.514,
+   "n_all_solved": 349,
+   "mean_seconds": 0.0847
+  },
+  {
+   "budget": 400,
+   "guidance": "none",
+   "found_rate": 0.9278,
+   "found": 835,
+   "n": 900,
+   "mean_length_all_solved_m": 10.786,
+   "n_all_solved": 685,
+   "mean_seconds": 0.0669,
+   "ppo_minus_this_found": -0.0067,
+   "ci95": [
+    -0.0256,
+    0.0122
+   ],
+   "ppo_minus_this_length_m": -0.842,
+   "length_ci95": [
+    -1.0603,
+    -0.638
+   ]
+  },
+  {
+   "budget": 400,
+   "guidance": "random",
+   "found_rate": 0.9044,
+   "found": 814,
+   "n": 900,
+   "mean_length_all_solved_m": 10.584,
+   "n_all_solved": 685,
+   "mean_seconds": 0.0782,
+   "ppo_minus_this_found": 0.0167,
+   "ci95": [
+    -0.0033,
+    0.0378
+   ],
+   "ppo_minus_this_length_m": -0.566,
+   "length_ci95": [
+    -0.7213,
+    -0.4176
+   ]
+  },
+  {
+   "budget": 400,
+   "guidance": "goal rule",
+   "found_rate": 0.9122,
+   "found": 821,
+   "n": 900,
+   "mean_length_all_solved_m": 10.022,
+   "n_all_solved": 685,
+   "mean_seconds": 0.1134,
+   "ppo_minus_this_found": 0.0089,
+   "ci95": [
+    -0.0089,
+    0.0267
+   ],
+   "ppo_minus_this_length_m": 0.013,
+   "length_ci95": [
+    -0.1047,
+    0.1356
+   ]
+  },
+  {
+   "budget": 400,
+   "guidance": "PPO, original arena",
+   "found_rate": 0.8578,
+   "found": 772,
+   "n": 900,
+   "mean_length_all_solved_m": 10.418,
+   "n_all_solved": 685,
+   "mean_seconds": 0.1761,
+   "ppo_minus_this_found": 0.0633,
+   "ci95": [
+    0.04,
+    0.0878
+   ],
+   "ppo_minus_this_length_m": -0.406,
+   "length_ci95": [
+    -0.5653,
+    -0.2567
+   ]
+  },
+  {
+   "budget": 400,
+   "guidance": "PPO, varied courses",
+   "found_rate": 0.9211,
+   "found": 829,
+   "n": 900,
+   "mean_length_all_solved_m": 10.006,
+   "n_all_solved": 685,
+   "mean_seconds": 0.1708
+  }
+ ],
+ "flight": [
+  {
+   "comparison": "guided flight: none -> PPO",
+   "n": 100,
+   "a_clean": 81,
+   "b_clean": 77,
+   "b_only": 3,
+   "a_only": 7,
+   "exact_p": 0.344
+  },
+  {
+   "comparison": "guided flight: random -> PPO",
+   "n": 100,
+   "a_clean": 71,
+   "b_clean": 77,
+   "b_only": 11,
+   "a_only": 5,
+   "exact_p": 0.21
+  },
+  {
+   "comparison": "guided flight: goal rule -> PPO",
+   "n": 100,
+   "a_clean": 75,
+   "b_clean": 77,
+   "b_only": 7,
+   "a_only": 5,
+   "exact_p": 0.774
+  },
+  {
+   "comparison": "A*: fixed -> replanned",
+   "n": 100,
+   "a_clean": 86,
+   "b_clean": 87,
+   "b_only": 1,
+   "a_only": 0,
+   "exact_p": 1.0
+  },
+  {
+   "comparison": "RRT: fixed -> replanned",
+   "n": 100,
+   "a_clean": 85,
+   "b_clean": 89,
+   "b_only": 8,
+   "a_only": 4,
+   "exact_p": 0.388
+  },
+  {
+   "comparison": "RRT*: fixed -> replanned",
+   "n": 100,
+   "a_clean": 90,
+   "b_clean": 85,
+   "b_only": 2,
+   "a_only": 7,
+   "exact_p": 0.18
+  },
+  {
+   "comparison": "PPO-guided RRT*: fixed -> replanned",
+   "n": 100,
+   "a_clean": 88,
+   "b_clean": 90,
+   "b_only": 4,
+   "a_only": 2,
+   "exact_p": 0.688
+  },
+  {
+   "comparison": "DQN: original-arena -> varied-course training",
+   "n": 100,
+   "a_clean": 0,
+   "b_clean": 10,
+   "b_only": 10,
+   "a_only": 0,
+   "exact_p": 0.00195
+  },
+  {
+   "comparison": "PPO: original-arena -> varied-course training",
+   "n": 100,
+   "a_clean": 0,
+   "b_clean": 50,
+   "b_only": 50,
+   "a_only": 0,
+   "exact_p": 1.78e-15
+  },
+  {
+   "comparison": "A* -> hybrid (replanned)",
+   "n": 100,
+   "a_clean": 87,
+   "b_clean": 90,
+   "b_only": 6,
+   "a_only": 3,
+   "exact_p": 0.508
+  },
+  {
+   "comparison": "RRT -> hybrid (replanned)",
+   "n": 100,
+   "a_clean": 89,
+   "b_clean": 90,
+   "b_only": 2,
+   "a_only": 1,
+   "exact_p": 1.0
+  },
+  {
+   "comparison": "RRT* -> hybrid (replanned)",
+   "n": 100,
+   "a_clean": 85,
+   "b_clean": 90,
+   "b_only": 9,
+   "a_only": 4,
+   "exact_p": 0.267
+  },
+  {
+   "comparison": "DQN -> hybrid (replanned)",
+   "n": 100,
+   "a_clean": 10,
+   "b_clean": 90,
+   "b_only": 80,
+   "a_only": 0,
+   "exact_p": 1.65e-24
+  },
+  {
+   "comparison": "PPO -> hybrid (replanned)",
+   "n": 100,
+   "a_clean": 50,
+   "b_clean": 90,
+   "b_only": 40,
+   "a_only": 0,
+   "exact_p": 1.82e-12
+  }
+ ],
+ "unplanned_time_matched": [
+  {
+   "ppo_budget": 100,
+   "ppo_seconds": 0.0129,
+   "none_budget": 200,
+   "none_seconds": 0.0088,
+   "ppo_minus_none_found": -0.2544,
+   "ci95": [
+    -0.2967,
+    -0.2122
+   ]
+  },
+  {
+   "ppo_budget": 200,
+   "ppo_seconds": 0.0257,
+   "none_budget": 400,
+   "none_seconds": 0.02,
+   "ppo_minus_none_found": -0.1711,
+   "ci95": [
+    -0.2044,
+    -0.1389
+   ]
+  }
+ ]
+}

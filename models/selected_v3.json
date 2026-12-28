@@ -1,0 +1,105 @@
+{
+  "ppo_mode": "argmax",
+  "rule": "best validation clean reach, then reach, then return, on the validation seeds named in each checkpoint JSON",
+  "candidates": {
+    "dqn": {
+      "models/dqn_v3_seed_61.npz": {
+        "decisions": 320000,
+        "sim_ticks_max": 3200000,
+        "episodes": 1641,
+        "train_return_last50": 4.757976186413447,
+        "train_reach_last50": 0.28,
+        "val_reach": 0.26666666666666666,
+        "val_clean": 0.26666666666666666,
+        "val_return": 4.805155206389674,
+        "wall_s": 918.2
+      },
+      "models/dqn_v3_seed_62.npz": {
+        "decisions": 320000,
+        "sim_ticks_max": 3200000,
+        "episodes": 1638,
+        "train_return_last50": 3.1380643455667427,
+        "train_reach_last50": 0.16,
+        "val_reach": 0.26666666666666666,
+        "val_clean": 0.26666666666666666,
+        "val_return": 4.741734484452548,
+        "wall_s": 918.0
+      },
+      "models/dqn_v3_seed_63.npz": {
+        "decisions": 280000,
+        "sim_ticks_max": 2800000,
+        "episodes": 1427,
+        "train_return_last50": 4.160376548366642,
+        "train_reach_last50": 0.22,
+        "val_reach": 0.36666666666666664,
+        "val_clean": 0.36666666666666664,
+        "val_return": 5.071684914893793,
+        "wall_s": 788.5
+      }
+    },
+    "ppo": {
+      "models/ppo_v3_seed_61.npz": {
+        "decisions": 360448,
+        "sim_ticks_max": 3604480,
+        "episodes": 1857,
+        "train_return_last50": 2.758873923575129,
+        "train_reach_last50": 0.1,
+        "val_reach": 0.13333333333333333,
+        "val_clean": 0.13333333333333333,
+        "val_return": 2.8693050060851832,
+        "wall_s": 984.8
+      },
+      "models/ppo_v3_seed_62.npz": {
+        "decisions": 321536,
+        "sim_ticks_max": 3215360,
+        "episodes": 1637,
+        "train_return_last50": 2.689093303851294,
+        "train_reach_last50": 0.1,
+        "val_reach": 0.26666666666666666,
+        "val_clean": 0.26666666666666666,
+        "val_return": 4.554333112943676,
+        "wall_s": 866.5
+      },
+      "models/ppo_v3_seed_63.npz": {
+        "decisions": 321536,
+        "sim_ticks_max": 3215360,
+        "episodes": 1645,
+        "train_return_last50": 2.9017612388695952,
+        "train_reach_last50": 0.12,
+        "val_reach": 0.26666666666666666,
+        "val_clean": 0.26666666666666666,
+        "val_return": 4.270556211124922,
+        "wall_s": 865.6
+      },
+      "models/ppo_v3b_seed_71.npz": {
+        "decisions": 2281472,
+        "train_return_last200": 9.967287054609606,
+        "train_reach_last200": 0.655,
+        "val_reach": 0.6666666666666666,
+        "val_clean": 0.6666666666666666,
+        "val_return": 9.638322563980257,
+        "wall_s": 944.9
+      },
+      "models/ppo_v3b_seed_72.npz": {
+        "decisions": 1802240,
+        "train_return_last200": 10.00537201035221,
+        "train_reach_last200": 0.685,
+        "val_reach": 0.7666666666666667,
+        "val_clean": 0.7666666666666667,
+        "val_return": 11.032960726671018,
+        "wall_s": 1319.8
+      },
+      "models/ppo_v3b_seed_73.npz": {
+        "decisions": 2040320,
+        "train_return_last200": 10.531582127751351,
+        "train_reach_last200": 0.69,
+        "val_reach": 0.7,
+        "val_clean": 0.7,
+        "val_return": 10.067520809515711,
+        "wall_s": 1533.5
+      }
+    }
+  },
+  "dqn_model": "models/dqn_v3_seed_63.npz",
+  "ppo_model": "models/ppo_v3b_seed_72.npz"
+}

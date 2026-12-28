@@ -1,0 +1,109 @@
+{
+  "label": "New macOS reconstruction result; not from the unavailable Windows project",
+  "data_file": "results/replanning_dev_improve_rule.csv",
+  "command": "PYTHONPATH=src .venv/bin/python scripts/run_replanning.py --stage dev2 --output results/replanning_dev_improve_rule.csv",
+  "case_defaults": {
+    "arm": "default",
+    "margin": 0.24,
+    "replan_period_s": null,
+    "obstacle_source": "truth",
+    "adoption": "improve",
+    "fresh_check": true,
+    "max_steps": 1600,
+    "vehicle": "point_force",
+    "range_gate": false,
+    "track_timeout_s": null,
+    "rrt_iterations": 2500,
+    "rrt_star_iterations": 3500,
+    "hybrid_iterations": 1200,
+    "hybrid_policy": "ppo",
+    "hybrid_ray_model": "approximate",
+    "dqn_model": "models/dqn_seed_44.npz",
+    "ppo_model": "models/ppo_seed_44.npz",
+    "policy_interval": 1
+  },
+  "config": {
+    "stage": "dev2",
+    "arms": [
+      {
+        "arm": "fixed m0.24",
+        "margin": 0.24
+      },
+      {
+        "arm": "improve 1.0s m0.24",
+        "margin": 0.24,
+        "replan_period_s": 1.0
+      },
+      {
+        "arm": "improve 2.0s m0.24",
+        "margin": 0.24,
+        "replan_period_s": 2.0
+      },
+      {
+        "arm": "fixed m0.5",
+        "margin": 0.5
+      },
+      {
+        "arm": "improve 1.0s m0.5",
+        "margin": 0.5,
+        "replan_period_s": 1.0
+      },
+      {
+        "arm": "improve 2.0s m0.5",
+        "margin": 0.5,
+        "replan_period_s": 2.0
+      },
+      {
+        "arm": "fixed m0.65",
+        "margin": 0.65
+      },
+      {
+        "arm": "improve 1.0s m0.65",
+        "margin": 0.65,
+        "replan_period_s": 1.0
+      },
+      {
+        "arm": "improve 2.0s m0.65",
+        "margin": 0.65,
+        "replan_period_s": 2.0
+      }
+    ],
+    "methods": [
+      "A*",
+      "RRT",
+      "RRT*",
+      "PPO-guided RRT*"
+    ],
+    "families": [
+      0,
+      1,
+      2
+    ],
+    "seeds": [
+      101,
+      102,
+      103,
+      104,
+      105,
+      106
+    ]
+  },
+  "rows": 648,
+  "wall_time_s": 175.7,
+  "mujoco": "3.17.0",
+  "numpy": "2.5.5",
+  "machine": "arm64",
+  "sha256": {
+    "src/drone_nav/__init__.py": "a15cf231ffd99c90803b1dc769d90cf60c7a0b5c2cdbffdb735d3c2089812712",
+    "src/drone_nav/experiment.py": "448f91157cc9e748b3d4ed36645f116a799a34805f1d3b4cc499f3967ca5cbd7",
+    "src/drone_nav/numpy_rl.py": "160f4ab21571b76312785b0da9bb08c7daab2587d17d9f33f9ae4e12467a0cf0",
+    "src/drone_nav/perception.py": "2069041fc4121dd76e3ee4fa5846f9f3e119cf0f8926d9244e77784eb777ae73",
+    "src/drone_nav/pilot.py": "18a28aed28318c5c708a6bb0e336526b3304b6c2ef566eb0c6c013801839050a",
+    "src/drone_nav/planning.py": "572b85ebe377d6b71ec281110343104e9441851c5bc8f5e2acbf345c2eb1f07f",
+    "src/drone_nav/replanning.py": "f022ddcb77920eac37b4b4ebcb2d9a958b149612aa252f672f3bfe748838bd3a",
+    "src/drone_nav/rl_env.py": "0b62b70e944bbc4d52b79c9f9dc0ad0223e11aa4d9f26eeaa022fedd3df505a7",
+    "src/drone_nav/scenario.py": "0dc8a4823111e06a8efa529d2e7484dba1b29281c2db67c2bf406effb8d018f9",
+    "src/drone_nav/vehicle.py": "cf4aed3131ef42c07e1db105c081854ef65c49b5d941b5d72cc7c543d988e7a9",
+    "models/uav_scene.xml": "d64f1adfec0a8a4302ada8379004098bda163939ec6070e384e36918e86eacd0"
+  }
+}

@@ -1,0 +1,14 @@
+arm / algorithm                                n reach clean contact-runs contact-steps  holds  path(m) plan(s) replan(s)/run fail
+fixed route / A*                             100    87    86            1            20    115     9.01   0.112          0.00    0
+fixed route / RRT                            100    88    85            3           113    135    11.80   0.011          0.00    0
+fixed route / RRT*                           100    91    90            1            10    130     9.58   0.772          0.00    0
+fixed route / PPO-guided RRT*                100    91    88            3           108    118     9.80   0.435          0.00    0
+replanned / A*                               100    87    87            0             0     63     9.08   0.118          0.97   17
+replanned / RRT                              100    90    89            1            23     64    11.17   0.011          0.25   12
+replanned / RRT*                             100    86    85            1           116     73     9.39   0.841          9.09   12
+replanned / PPO-guided RRT*                  100    91    90            2           147     87     9.68   0.477          5.17   14
+trained on original arena / DQN              100     0     0            2           156     56      nan   0.000          0.00    0
+trained on original arena / PPO              100     0     0            1           126     92      nan   0.000          0.00    0
+trained on varied courses / DQN              100    10    10            3            68     96    11.90   0.000          0.00    0
+trained on varied courses / PPO              100    50    50            1            12    175    11.04   0.000          0.00    0
+292 s

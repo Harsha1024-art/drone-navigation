@@ -1,0 +1,22 @@
+{
+  "seed": 7,
+  "success": false,
+  "steps": 1600,
+  "sim_time_s": 15.999999999999703,
+  "path_length_m": 8.846239384069358,
+  "minimum_lidar_range_m": 0.7541242220859404,
+  "collision_steps": 0,
+  "safety_hold_steps": 538,
+  "final_position_m": [
+    1.0023885195644593,
+    2.685020745072061,
+    1.6738166467541071
+  ],
+  "goal_m": [
+    4.2,
+    3.9,
+    1.8
+  ],
+  "fresh_precommand_check": true,
+  "controller": "goal"
+}

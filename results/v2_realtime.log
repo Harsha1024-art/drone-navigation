@@ -1,0 +1,4 @@
+arm / algorithm                                n reach clean contact-runs contact-steps  holds  path(m) plan(s) replan(s)/run fail
+replan, 500 iterations / RRT*                 60    58    58            1            48     60    12.27   0.083          1.01    0
+replan, 500 iterations / PPO-guided RRT*      60    60    60            0             0     56    12.05   0.149          1.61    0
+26 s

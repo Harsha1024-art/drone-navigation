@@ -1,0 +1,10 @@
+arm / algorithm                                n reach clean contact-runs contact-steps  holds  path(m) plan(s) replan(s)/run fail
+geometry-ID labels / A*                       60    54    54            0             0    171    11.13   0.073          0.00    0
+geometry-ID labels / RRT                      60    51    50            1            33    140    13.43   0.005          0.00    0
+LiDAR only, no IDs / A*                       60    55    55            0             0    121    11.01   0.076          0.00    0
+LiDAR only, no IDs / RRT                      60    53    53            0             0    102    13.45   0.004          0.00    0
+LiDAR + camera, no IDs / A*                   60    56    56            0             0    107    11.01   0.086          0.00    0
+LiDAR + camera, no IDs / RRT                  60    53    51            2            46     98    13.43   0.005          0.00    0
+no IDs, 30% missed + 30% dropout / A*         60    57    57            0             0    131    11.03   0.087          0.00    0
+no IDs, 30% missed + 30% dropout / RRT        60    53    53            0             0     91    13.41   0.005          0.00    0
+143 s

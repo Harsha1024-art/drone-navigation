@@ -1,0 +1,6 @@
+arm / algorithm                                n reach clean contact-runs contact-steps  holds  path(m) plan(s) replan(s)/run fail
+no guidance / RRT*                            60    39    39            0             0    180    11.86   0.304          0.00    0
+uniform random guidance / PPO-guided RRT*     60    47    45            2            44    200    11.85   0.393          0.00    0
+pilot PPO guidance / PPO-guided RRT*          60    44    44            1            44    213    11.62   0.337          0.00    0
+retrained PPO guidance / PPO-guided RRT*      60    41    41            1            29    254    11.56   0.386          0.00    0
+34 s

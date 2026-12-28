@@ -1,0 +1,6 @@
+arm / algorithm                                n reach clean contact-runs contact-steps  holds  path(m) plan(s) replan(s)/run fail
+check on / goal-seeking control               60    36    34            7           311    245    11.74   0.000          0.00    0
+check on / A*                                 60    51    49            2            71    191    11.27   0.135          0.00    0
+check off / goal-seeking control              60    60     0           60         11985      0    10.74   0.000          0.00    0
+check off / A*                                60    60    36           24          1453      0    10.58   0.105          0.00    0
+18 s

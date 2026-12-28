@@ -1,0 +1,256 @@
+{
+  "note": "Exploratory, not corrected for multiple comparisons. Planner seeds repeat across families, so cases are not fully independent.",
+  "wilson95_60_of_60": [
+    0.94,
+    1.0
+  ],
+  "wilson95_54_of_60": [
+    0.799,
+    0.953
+  ],
+  "tests": [
+    {
+      "comparison": "A*: fixed, original margin -> replan, original margin",
+      "n": 60,
+      "a_clean": 49,
+      "b_clean": 52,
+      "b_only": 4,
+      "a_only": 1,
+      "exact_p": 0.375
+    },
+    {
+      "comparison": "A*: fixed, original margin -> fixed, wide margin",
+      "n": 60,
+      "a_clean": 49,
+      "b_clean": 54,
+      "b_only": 8,
+      "a_only": 3,
+      "exact_p": 0.22656
+    },
+    {
+      "comparison": "A*: fixed, wide margin -> replan, wide margin",
+      "n": 60,
+      "a_clean": 54,
+      "b_clean": 60,
+      "b_only": 6,
+      "a_only": 0,
+      "exact_p": 0.03125
+    },
+    {
+      "comparison": "A*: fixed, original margin -> replan, wide margin",
+      "n": 60,
+      "a_clean": 49,
+      "b_clean": 60,
+      "b_only": 11,
+      "a_only": 0,
+      "exact_p": 0.00098
+    },
+    {
+      "comparison": "A*: fixed, original margin -> replan, wide margin, seeds 11-20 only",
+      "n": 30,
+      "a_clean": 25,
+      "b_clean": 30,
+      "b_only": 5,
+      "a_only": 0,
+      "exact_p": 0.0625
+    },
+    {
+      "comparison": "RRT: fixed, original margin -> replan, original margin",
+      "n": 60,
+      "a_clean": 41,
+      "b_clean": 46,
+      "b_only": 14,
+      "a_only": 9,
+      "exact_p": 0.40487
+    },
+    {
+      "comparison": "RRT: fixed, original margin -> fixed, wide margin",
+      "n": 60,
+      "a_clean": 41,
+      "b_clean": 50,
+      "b_only": 12,
+      "a_only": 3,
+      "exact_p": 0.03516
+    },
+    {
+      "comparison": "RRT: fixed, wide margin -> replan, wide margin",
+      "n": 60,
+      "a_clean": 50,
+      "b_clean": 54,
+      "b_only": 9,
+      "a_only": 5,
+      "exact_p": 0.42395
+    },
+    {
+      "comparison": "RRT: fixed, original margin -> replan, wide margin",
+      "n": 60,
+      "a_clean": 41,
+      "b_clean": 54,
+      "b_only": 16,
+      "a_only": 3,
+      "exact_p": 0.00443
+    },
+    {
+      "comparison": "RRT: fixed, original margin -> replan, wide margin, seeds 11-20 only",
+      "n": 30,
+      "a_clean": 20,
+      "b_clean": 27,
+      "b_only": 8,
+      "a_only": 1,
+      "exact_p": 0.03906
+    },
+    {
+      "comparison": "RRT*: fixed, original margin -> replan, original margin",
+      "n": 60,
+      "a_clean": 38,
+      "b_clean": 48,
+      "b_only": 15,
+      "a_only": 5,
+      "exact_p": 0.04139
+    },
+    {
+      "comparison": "RRT*: fixed, original margin -> fixed, wide margin",
+      "n": 60,
+      "a_clean": 38,
+      "b_clean": 48,
+      "b_only": 16,
+      "a_only": 6,
+      "exact_p": 0.05248
+    },
+    {
+      "comparison": "RRT*: fixed, wide margin -> replan, wide margin",
+      "n": 60,
+      "a_clean": 48,
+      "b_clean": 60,
+      "b_only": 12,
+      "a_only": 0,
+      "exact_p": 0.00049
+    },
+    {
+      "comparison": "RRT*: fixed, original margin -> replan, wide margin",
+      "n": 60,
+      "a_clean": 38,
+      "b_clean": 60,
+      "b_only": 22,
+      "a_only": 0,
+      "exact_p": 0.0
+    },
+    {
+      "comparison": "RRT*: fixed, original margin -> replan, wide margin, seeds 11-20 only",
+      "n": 30,
+      "a_clean": 20,
+      "b_clean": 30,
+      "b_only": 10,
+      "a_only": 0,
+      "exact_p": 0.00195
+    },
+    {
+      "comparison": "PPO-guided RRT*: fixed, original margin -> replan, original margin",
+      "n": 60,
+      "a_clean": 41,
+      "b_clean": 49,
+      "b_only": 11,
+      "a_only": 3,
+      "exact_p": 0.05737
+    },
+    {
+      "comparison": "PPO-guided RRT*: fixed, original margin -> fixed, wide margin",
+      "n": 60,
+      "a_clean": 41,
+      "b_clean": 52,
+      "b_only": 14,
+      "a_only": 3,
+      "exact_p": 0.01273
+    },
+    {
+      "comparison": "PPO-guided RRT*: fixed, wide margin -> replan, wide margin",
+      "n": 60,
+      "a_clean": 52,
+      "b_clean": 58,
+      "b_only": 7,
+      "a_only": 1,
+      "exact_p": 0.07031
+    },
+    {
+      "comparison": "PPO-guided RRT*: fixed, original margin -> replan, wide margin",
+      "n": 60,
+      "a_clean": 41,
+      "b_clean": 58,
+      "b_only": 17,
+      "a_only": 0,
+      "exact_p": 2e-05
+    },
+    {
+      "comparison": "PPO-guided RRT*: fixed, original margin -> replan, wide margin, seeds 11-20 only",
+      "n": 30,
+      "a_clean": 19,
+      "b_clean": 29,
+      "b_only": 10,
+      "a_only": 0,
+      "exact_p": 0.00195
+    },
+    {
+      "comparison": "guidance: no guidance -> retrained PPO",
+      "n": 60,
+      "a_clean": 39,
+      "b_clean": 41,
+      "b_only": 14,
+      "a_only": 12,
+      "exact_p": 0.84502
+    },
+    {
+      "comparison": "guidance: uniform random guidance -> retrained PPO",
+      "n": 60,
+      "a_clean": 45,
+      "b_clean": 41,
+      "b_only": 11,
+      "a_only": 15,
+      "exact_p": 0.5572
+    },
+    {
+      "comparison": "guidance: pilot PPO guidance -> retrained PPO",
+      "n": 60,
+      "a_clean": 44,
+      "b_clean": 41,
+      "b_only": 7,
+      "a_only": 10,
+      "exact_p": 0.62906
+    },
+    {
+      "comparison": "A*: geometry-ID labels -> LiDAR + camera, no IDs",
+      "n": 60,
+      "a_clean": 54,
+      "b_clean": 56,
+      "b_only": 3,
+      "a_only": 1,
+      "exact_p": 0.625
+    },
+    {
+      "comparison": "RRT: geometry-ID labels -> LiDAR + camera, no IDs",
+      "n": 60,
+      "a_clean": 50,
+      "b_clean": 51,
+      "b_only": 1,
+      "a_only": 0,
+      "exact_p": 1.0
+    },
+    {
+      "comparison": "DQN: pilot -> retrained",
+      "n": 60,
+      "a_clean": 1,
+      "b_clean": 60,
+      "b_only": 59,
+      "a_only": 0,
+      "exact_p": 0.0
+    },
+    {
+      "comparison": "PPO: pilot -> retrained",
+      "n": 60,
+      "a_clean": 0,
+      "b_clean": 60,
+      "b_only": 60,
+      "a_only": 0,
+      "exact_p": 0.0
+    }
+  ]
+}

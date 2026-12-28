@@ -1,0 +1,8 @@
+arm / algorithm                                n reach clean contact-runs contact-steps  holds  path(m) plan(s) replan(s)/run fail
+quadrotor, replan / A*                        60    60    57            3            45     84    11.53   0.077          0.22    1
+quadrotor, replan / RRT                       60    52    52            0             0     52    13.22   0.004          0.06    0
+quadrotor, replan / RRT*                      60    60    60            0             0     59    11.78   0.754          8.85    0
+quadrotor, replan / DQN                       60    36    36            0             0     18    14.77   0.000          0.00    0
+quadrotor, replan / PPO                       60    51    51            0             0      2    14.98   0.000          0.00    0
+quadrotor, replan / PPO-guided RRT*           60    58    58            1             5     59    12.12   0.246          2.96    1
+183 s

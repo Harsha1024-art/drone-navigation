@@ -1,0 +1,27 @@
+{
+  "benchmark": "six-method three-family pilot",
+  "data_file": "multifamily_benchmark.csv",
+  "command": ".venv/bin/python scripts/run_multifamily_benchmark.py --families 0 1 2 --seed-start 1 --seed-count 5 --output results/multifamily_benchmark.csv",
+  "scenario_families": {
+    "0": "original two-obstacle trajectory pattern",
+    "1": "faster mixed-axis crossing trajectories",
+    "2": "opposing diagonal trajectories with vertical separation"
+  },
+  "seeds_per_family": [1, 2, 3, 4, 5],
+  "methods": ["A*", "RRT", "RRT*", "DQN", "PPO", "PPO-guided RRT*"],
+  "episode_step_limit": 1600,
+  "goal_radius_m": 0.38,
+  "fresh_precommand_check": true,
+  "model_checkpoints": {
+    "DQN": "models/dqn_seed_44.npz",
+    "PPO": "models/ppo_seed_44.npz"
+  },
+  "planner_budgets": {
+    "A*": "0.5 m grid",
+    "RRT": "2500 iterations",
+    "RRT*": "3500 iterations",
+    "PPO-guided RRT*": "1200 iterations; PPO directs 55% of proposals"
+  },
+  "execution_note": "Routes are planned against initial moving-obstacle positions and are not replanned during execution. Same numeric seed values are reused across trajectory families.",
+  "result_note": "Goal reach and contact outcomes are reported separately. This is a five-seed-per-family pilot, not a final ranking or safety guarantee."
+}

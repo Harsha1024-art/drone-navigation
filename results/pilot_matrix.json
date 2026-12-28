@@ -1,0 +1,134 @@
+[
+  {
+    "seed": 1,
+    "success": true,
+    "steps": 1391,
+    "sim_time_s": 13.909999999999748,
+    "path_length_m": 11.477852912209169,
+    "minimum_lidar_range_m": 0.6927077858055805,
+    "collision_steps": 0,
+    "safety_hold_steps": 131,
+    "final_position_m": [
+      3.8705440280288537,
+      3.7227115143051988,
+      1.790250592937441
+    ],
+    "goal_m": [
+      4.2,
+      3.9,
+      1.8
+    ],
+    "fresh_precommand_check": true,
+    "controller": "goal"
+  },
+  {
+    "seed": 1,
+    "success": true,
+    "steps": 1088,
+    "sim_time_s": 10.879999999999812,
+    "path_length_m": 10.537685731158598,
+    "minimum_lidar_range_m": 0.1909666209511036,
+    "collision_steps": 178,
+    "safety_hold_steps": 0,
+    "final_position_m": [
+      3.8942908129760974,
+      3.6901489554615434,
+      1.786108357632297
+    ],
+    "goal_m": [
+      4.2,
+      3.9,
+      1.8
+    ],
+    "fresh_precommand_check": false,
+    "controller": "goal"
+  },
+  {
+    "seed": 7,
+    "success": true,
+    "steps": 1866,
+    "sim_time_s": 18.660000000000117,
+    "path_length_m": 11.944903163391379,
+    "minimum_lidar_range_m": 0.7541242220859404,
+    "collision_steps": 0,
+    "safety_hold_steps": 538,
+    "final_position_m": [
+      3.8553631246061584,
+      3.769615667899536,
+      1.7864272018508267
+    ],
+    "goal_m": [
+      4.2,
+      3.9,
+      1.8
+    ],
+    "fresh_precommand_check": true,
+    "controller": "goal"
+  },
+  {
+    "seed": 7,
+    "success": true,
+    "steps": 1048,
+    "sim_time_s": 10.479999999999821,
+    "path_length_m": 10.576927345320913,
+    "minimum_lidar_range_m": 0.19355571999618185,
+    "collision_steps": 148,
+    "safety_hold_steps": 0,
+    "final_position_m": [
+      3.893118749142812,
+      3.690075234331522,
+      1.7652600326639012
+    ],
+    "goal_m": [
+      4.2,
+      3.9,
+      1.8
+    ],
+    "fresh_precommand_check": false,
+    "controller": "goal"
+  },
+  {
+    "seed": 19,
+    "success": true,
+    "steps": 1319,
+    "sim_time_s": 13.189999999999763,
+    "path_length_m": 11.365207885858498,
+    "minimum_lidar_range_m": 0.7402232224198441,
+    "collision_steps": 0,
+    "safety_hold_steps": 137,
+    "final_position_m": [
+      3.8693956005661145,
+      3.7235032237322723,
+      1.7788004046178703
+    ],
+    "goal_m": [
+      4.2,
+      3.9,
+      1.8
+    ],
+    "fresh_precommand_check": true,
+    "controller": "goal"
+  },
+  {
+    "seed": 19,
+    "success": true,
+    "steps": 1088,
+    "sim_time_s": 10.879999999999812,
+    "path_length_m": 10.537685731158598,
+    "minimum_lidar_range_m": 0.1909666209511036,
+    "collision_steps": 178,
+    "safety_hold_steps": 0,
+    "final_position_m": [
+      3.8942908129760974,
+      3.6901489554615434,
+      1.786108357632297
+    ],
+    "goal_m": [
+      4.2,
+      3.9,
+      1.8
+    ],
+    "fresh_precommand_check": false,
+    "controller": "goal"
+  }
+]

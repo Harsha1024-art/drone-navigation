@@ -1,0 +1,7 @@
+arm / algorithm                                n reach clean contact-runs contact-steps  holds  path(m) plan(s) replan(s)/run fail
+fixed, original margin / PPO-guided RRT*      60    41    41            1            29    254    11.56   0.379          0.00    0
+replan, original margin / PPO-guided RRT*     60    49    49            0             0    191    11.65   0.350          4.38    0
+fixed, wide margin / PPO-guided RRT*          60    52    52            0             0    224    11.70   0.350          0.00    0
+replan, wide margin / PPO-guided RRT*         60    58    58            0             0     84    11.87   0.360          4.04    0
+replan from LiDAR tracks, wide margin / PPO-guided RRT*  60    58    58            0             0     91    11.84   0.352          4.05    0
+118 s
