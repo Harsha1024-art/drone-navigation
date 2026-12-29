@@ -8,3 +8,4 @@ backups/
 .cache/
 logs/
 results/drone_flights.mp4
+results/drone_flights_by_method.mp4

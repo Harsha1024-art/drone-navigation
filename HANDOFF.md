@@ -49,7 +49,7 @@ This includes a rerun of all 90 first-round benchmark rows, which must match exa
 |---|---|
 | Application | `launch_app.command`, `docs/application_guide.md`, clean start in `docs/clean_start.md` |
 | Final video | `results/final_video.mp4`, how it was made in `docs/final_video.md` |
-| Plain flight footage | `results/drone_flights.mp4` (not in Git or the 29 December backup) |
+| Plain flight footage | `results/drone_flights_by_method.mp4` (one flight per method) and `results/drone_flights.mp4`; not in Git or the 29 December backup |
 | Report | `CAPSTONE_REPORT.md` |
 | Research paper | [Claude Doc](https://claude.ai/artifact/L7V42bF5Twkyd8CA7hwQ2s), private to Sai; copy of 29 December in `docs/research_paper.md` |
 | Slides | [Claude Slides deck](https://claude.ai/artifact/RY36kDQ1C33wyLNiBZKPYf), private to Sai; source of 29 December in `docs/slides/` |

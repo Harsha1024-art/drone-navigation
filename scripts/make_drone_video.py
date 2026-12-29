@@ -50,14 +50,16 @@ def page(a, env):
     im = Image.fromarray(a); text = 'Simulation' if env == 'arena' else 'Simulation. Map data © OpenStreetMap contributors'; d = ImageDraw.Draw(im); d.text((W-18, H-14), text, font=CREDIT, fill='white', anchor='rs', stroke_width=1, stroke_fill='#333333'); return im
 
 
-if __name__ == '__main__':
-    outs = [(Path(a).resolve(), *k) for a, k in zip(sys.argv[1:3], ((W, H, '5000000'), (1280, 720, '900000')))]
+def encode(images, names):
+    outs = [(Path(a).resolve(), *k) for a, k in zip(names, ((W, H, '5000000'), (1280, 720, '720000')))]
     for o in outs:
         if o[0].exists(): raise SystemExit(f'{o[0]} exists; choose a new name')
     tool = Path(tempfile.mkdtemp())/'encode'; subprocess.run(['swiftc', '-suppress-warnings', '-O', str(ROOT/'scripts/encode_video.swift'), '-o', str(tool)], check=True)
-    enc = [(subprocess.Popen([str(tool), str(w), str(h), str(FPS), str(o), rate], stdin=subprocess.PIPE), w, h) for o, w, h, rate in outs]
-    for flight in FLIGHTS:
-        for im in frames(*flight):
-            for p, w, h in enc: p.stdin.write((im if w == W else im.resize((w, h), Image.LANCZOS)).convert('RGBA').tobytes('raw', 'BGRA'))
+    enc = [(subprocess.Popen([str(tool), str(w), str(h), '30', str(o), rate], stdin=subprocess.PIPE), w, h) for o, w, h, rate in outs]
+    for im in images:
+        for p, w, h in enc: p.stdin.write((im if w == W else im.resize((w, h), Image.LANCZOS)).convert('RGBA').tobytes('raw', 'BGRA'))
     for p, *_ in enc: p.stdin.close()
     sys.exit(max(p.wait() for p, *_ in enc))
+
+
+if __name__ == '__main__': encode((im for flight in FLIGHTS for im in frames(*flight)), sys.argv[1:3])

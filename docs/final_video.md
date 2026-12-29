@@ -23,3 +23,11 @@ Numbers on the cards are read from `results/v5_statistics.json`.
 ```
 
 The file is kept out of Git because of its size (96 MB).
+
+### One flight per method
+
+`results/drone_flights_by_method.mp4` shows all seven methods on the same mission, busy mission 9, each after a card with its name. Whole flights at 2x speed, 3 min 26 s, also kept out of Git. The mission was chosen because every method completed it without contact, so it does not show how often each one fails: over the 250 test missions APF, DQN and PPO failed far more often than the planners. Every flight ended exactly like its saved test row.
+
+```bash
+.venv/bin/python scripts/make_methods_video.py results/NEW.mp4
+```
