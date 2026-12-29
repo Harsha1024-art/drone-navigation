@@ -5,3 +5,4 @@ results/raw/
 .DS_Store
 backups/
 *.partial.jsonl
+.cache/
