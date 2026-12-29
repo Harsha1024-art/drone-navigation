@@ -122,9 +122,12 @@ class CityMap:
 
     def building_distance(self, pts):
         """Distance to the nearest building, negative inside. Low buildings can be overflown."""
-        pts = np.asarray(pts, float); d = self.lookup(self.low, pts); q = ((pts[..., :2]-self.lo)/RES).round().astype(int); q = np.clip(q, 0, np.array(self.low.shape)-1)
-        up = pts[..., 2]-self.low_h[q[..., 0], q[..., 1]]; low = np.where(up > 0, np.hypot(np.maximum(d, 0), np.maximum(up, 0)), np.maximum(d, np.where(d < 0, up, -np.inf)))
-        return np.minimum(self.lookup(self.tall, pts), low)
+        pts = np.asarray(pts, float); n0, n1 = self.tall.shape; qx = (pts[..., 0]-self.lo[0])/RES; qy = (pts[..., 1]-self.lo[1])/RES
+        qx = np.minimum(np.maximum(qx, 0), n0-1.001); qy = np.minimum(np.maximum(qy, 0), n1-1.001); x = qx.astype(np.intp); y = qy.astype(np.intp); u = qx-x; v = qy-y; k = x*n1+y
+        w00 = (1-u)*(1-v); w10 = u*(1-v); w01 = (1-u)*v; w11 = u*v; mix = lambda g: g.take(k)*w00+g.take(k+n1)*w10+g.take(k+1)*w01+g.take(k+n1+1)*w11; tall = mix(self.tall)
+        if self.low.take(k).min(initial=FAR) >= FAR-.5: return tall
+        d = mix(self.low); up = pts[..., 2]-self.low_h.take((qx+.5).astype(np.intp)*n1+(qy+.5).astype(np.intp)); low = np.where(up > 0, np.hypot(np.maximum(d, 0), np.maximum(up, 0)), np.maximum(d, np.where(d < 0, up, -np.inf)))
+        return np.minimum(tall, low)
 
 
 @lru_cache(maxsize=2)
