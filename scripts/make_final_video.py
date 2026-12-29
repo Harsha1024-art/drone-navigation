@@ -44,20 +44,23 @@ def card(part):
 
 
 def live(part):
-    folder = Path(part['folder']); t = json.loads((folder/'times.json').read_text())['times']; start, stop = t[0]+part.get('from', 0), t[-1]-part.get('cut_end', 0); speed = part.get('speed', 1); total = (stop-start)/speed; f = font(34, True); g = font(22); shown = None
-    for i in range(round(total*FPS)):
-        now = start+i/FPS*speed; k = max(0, int(np.searchsorted(t, now, 'right'))-1); rec = now-t[0]; caption = [c for c in part['captions'] if c[0] <= rec]; key = (k, len(caption))
-        if key != shown:
-            shown = key; page = Image.new('RGB', (W, H), NAVY); img = Image.open(folder/f'{k:05d}.jpg').convert('RGB'); page.paste(img.resize((W, H-BAR)) if img.size != (W, H-BAR) else img, (0, 0)); d = ImageDraw.Draw(page)
-            text = fill(caption[-1][1]) if caption else ''; d.text((40, H-BAR//2), text, font=f, fill=PALE, anchor='lm'); note = f"Live application, {speed:g}x speed" if speed != 1 else 'Live application'; d.text((W-40, H-BAR//2), note, font=g, fill=SOFT, anchor='rm')
-            if d.textlength(text, font=f) > W-120-d.textlength(note, font=g): raise SystemExit(f'caption too long: {text}')
+    """from, to and caption times are mission seconds; "before" and "after" add seconds of the page around the flight."""
+    folder = ROOT/part['folder']; d = json.loads((folder/'times.json').read_text()); t = d['times']; c = [(w, s) for w, state, s in d['clock'] if s is not None]; run = [q for i, q in enumerate(c) if i == 0 or q[1] > c[i-1][1]]; run = [q for i, q in enumerate(run) if q[1] <= d['result']['time_s']+.05]
+    first = next(i for i, q in enumerate(run) if q[1] < 3); run = run[first:]; wall = lambda s: float(np.interp(s, [q[1] for q in run], [q[0] for q in run])); start = wall(part.get('from', 0))-part.get('before', 0); stop = wall(part.get('to', 1e9))+part.get('after', 0)
+    speed = part.get('speed', 1); f = font(34, True); g = font(22); shown = None; marks = [(wall(s), text) for s, text in part['captions']]; marks[0] = (0, marks[0][1])
+    for i in range(round((stop-start)/speed*FPS)):
+        now = start+i/FPS*speed; k = min(len(t)-1, max(0, int(np.searchsorted(t, now, 'right'))-1)); text = fill([m for m in marks if m[0] <= now][-1][1])
+        if (k, text) != shown:
+            shown = (k, text); page = Image.new('RGB', (W, H), NAVY); img = Image.open(folder/f'{k:05d}.jpg').convert('RGB'); page.paste(img.resize((W, H-BAR)) if img.size != (W, H-BAR) else img, (0, 0)); d2 = ImageDraw.Draw(page)
+            d2.text((40, H-BAR//2), text, font=f, fill=PALE, anchor='lm'); note = f"Live application, {speed:g}x speed" if speed != 1 else 'Live application'; d2.text((W-40, H-BAR//2), note, font=g, fill=SOFT, anchor='rm')
+            if d2.textlength(text, font=f) > W-120-d2.textlength(note, font=g): raise SystemExit(f'caption too long: {text}')
         yield page
 
 
 def main(board, out):
     out = Path(out).resolve(); parts = json.loads(Path(board).read_text())
     if out.exists(): raise SystemExit(f'{out} exists; choose a new name')
-    tool = Path(tempfile.mkdtemp())/'encode'; subprocess.run(['swiftc', '-O', str(ROOT/'scripts/encode_video.swift'), '-o', str(tool)], check=True); enc = subprocess.Popen([str(tool), str(W), str(H), str(FPS), str(out)], stdin=subprocess.PIPE); n = 0; last = None
+    tool = Path(tempfile.mkdtemp())/'encode'; subprocess.run(['swiftc', '-O', str(ROOT/'scripts/encode_video.swift'), '-o', str(tool)], check=True); enc = subprocess.Popen([str(tool), str(W), str(H), str(FPS), str(out), '2200000'], stdin=subprocess.PIPE); n = 0; last = None
     for part in parts:
         begin = n
         for page in (card if part['kind'] == 'card' else live)(part):

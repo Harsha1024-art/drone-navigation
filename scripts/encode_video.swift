@@ -1,9 +1,9 @@
-// Raw RGBA frames on stdin to an H.264 MP4: encode_video WIDTH HEIGHT FPS OUT.mp4
+// Raw RGBA frames on stdin to an H.264 MP4: encode_video WIDTH HEIGHT FPS OUT.mp4 [BITS_PER_SECOND]
 import AVFoundation
 import Foundation
 let a = CommandLine.arguments, w = Int(a[1])!, h = Int(a[2])!, fps = Int32(a[3])!
 let writer = try! AVAssetWriter(outputURL: URL(fileURLWithPath: a[4]), fileType: .mp4)
-let input = AVAssetWriterInput(mediaType: .video, outputSettings: [AVVideoCodecKey: AVVideoCodecType.h264, AVVideoWidthKey: w, AVVideoHeightKey: h, AVVideoCompressionPropertiesKey: [AVVideoAverageBitRateKey: 5_000_000]])
+let input = AVAssetWriterInput(mediaType: .video, outputSettings: [AVVideoCodecKey: AVVideoCodecType.h264, AVVideoWidthKey: w, AVVideoHeightKey: h, AVVideoCompressionPropertiesKey: [AVVideoAverageBitRateKey: a.count > 5 ? Int(a[5])! : 5_000_000]])
 let adaptor = AVAssetWriterInputPixelBufferAdaptor(assetWriterInput: input, sourcePixelBufferAttributes: [kCVPixelBufferPixelFormatTypeKey as String: kCVPixelFormatType_32BGRA, kCVPixelBufferWidthKey as String: w, kCVPixelBufferHeightKey as String: h])
 input.expectsMediaDataInRealTime = false; writer.add(input); writer.startWriting(); writer.startSession(atSourceTime: .zero)
 var n: Int64 = 0

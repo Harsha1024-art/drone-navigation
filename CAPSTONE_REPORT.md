@@ -176,7 +176,7 @@ Flying at 2.2 instead of 1.15 m/s cut modeled energy by 42 to 44% with little ch
 | PPO | wind | 36/50 | 2 | 12 | 8.37 kJ |
 | PPO | poor sensors | 36/50 | 1 | 13 | 7.26 kJ |
 
-On the same missions the simplified vehicle never crashed. All ground crashes happened with the quadrotor, which is why the main results use it.
+On the same missions the simplified vehicle never crashed. All ground crashes happened with the quadrotor, so the simplified model alone would have hidden them.
 
 ### 5.6 Computing time
 
@@ -196,13 +196,13 @@ The simulator does not charge planning time to the flight. The longest A* search
 
 Six planner failures were replayed exactly and traced.
 
-- **Sudden turns.** An object close to the drone accelerated towards it, and the safety check found no safe option until about 0.2 s before contact.
+- **Sudden turns.** An object close to the drone accelerated towards it, and the safety check ran out of safe options only about 0.2 s before contact.
 - **Loss of control.** After an emergency command the quadrotor lost height and did not recover. The check assumes the vehicle follows commands more closely than it can.
 - **Stuck.** One A* flight stopped near a pillar until time ran out.
 
 ## 7. The application
 
-`launch_app.command` starts a console in the browser (`docs/application_guide.md`). The operator picks a method, environment, mission, conditions and battery, and watches the flight with the onboard camera, tracked objects, planned route, battery and events. It runs the evaluated flight code live, and a mission flown there gives the same result as the saved test row. Contact, timeouts, crashes and early landings are shown as failures. The final test results are on their own page.
+`launch_app.command` starts a console in the browser (`docs/application_guide.md`). The operator picks a method, environment, mission, conditions and battery, and watches the flight with the onboard camera, tracked objects, planned route, battery and events. It runs the evaluated flight code live, and six missions flown there from a fresh copy gave the same results as the saved test rows (`docs/clean_start.md`). Contact, timeouts, crashes and early landings are shown as failures. The final test results are on their own page.
 
 ## 8. Limits
 

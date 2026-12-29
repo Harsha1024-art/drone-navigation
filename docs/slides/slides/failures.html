@@ -1,0 +1,11 @@
+<section id="failures">
+<h2>Failures came from sudden turns and lost control</h2>
+<div class="row">
+<div class="card"><h3>Sudden turns</h3><p>Three contact flights: a tracked object accelerated towards the drone. The safety check ran out of options about 0.2 s before contact.</p></div>
+<div class="card"><h3>Lost control</h3><p>After an emergency command the quadrotor dropped and did not recover. The check assumes it follows commands better than it can.</p></div>
+<div class="card"><h3>Stuck</h3><p>One A* flight stopped near a pillar until time ran out. Learned policies often got trapped behind buildings.</p></div>
+</div>
+<div class="take"><p>The simplified vehicle never crashed. Testing only on it would have hidden every ground crash.</p></div>
+<p class="source">Six planner failures replayed exactly with scripts/trace_failures.py. Details: docs/v5_results.md</p>
+<aside>One of these, A star on busy mission 14, is shown live in the final video. The next improvement is a safety check that models the quadrotor's real limits.</aside>
+</section>

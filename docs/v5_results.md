@@ -29,7 +29,7 @@
 
 Six planner failures were replayed with `scripts/trace_failures.py`; every replay matched its saved row.
 
-* **Sudden turns.** A* missions 5 and 14 (busy) and RRT* mission 23 (poor sensors): the object was tracked to within about 0.25 m but accelerated towards the drone. Contact came 0.5 to 1.3 s after it began closing in, and the safety check found no safe option only 0.2 s before contact.
+* **Sudden turns.** A* missions 5 and 14 (busy) and RRT* mission 23 (poor sensors): the object was tracked to within about 0.25 m but accelerated towards the drone. Contact came 0.5 to 1.3 s after it began closing in, and the safety check ran out of safe options only about 0.2 s before contact.
 * **Loss of control.** RRT arena courses 520 and 555, and the end of A* mission 14: after an emergency command the quadrotor lost height and did not recover. In all methods 21 of the 27 ground crashes of T1 had no contact before them. The safety check assumes the vehicle can follow its commands more closely than the quadrotor can.
 * **Stuck.** A* on arena course 584 stopped about 0.3 m from a pillar and ran out of time.
 * **PPO, DQN and APF** mostly ran out of time (61, 115 and 79 of 250). They see a few metres around them and have no memory, so buildings can trap them. DQN also crashed 27 times.

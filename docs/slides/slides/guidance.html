@@ -1,0 +1,12 @@
+<section id="guidance">
+<h2>PPO guidance shortens routes a little and doubles planning time</h2>
+<table>
+<tr><th>RRT* with</th><th>Clean of 250</th><th>Path of the hybrid compared</th><th>Planning time, alone</th></tr>
+<tr><td>PPO guidance (hybrid)</td><td>250</td><td>–</td><td>172 ms</td></tr>
+<tr><td>Random guidance</td><td>249</td><td>0.87 m shorter (0.56 to 1.18)</td><td>not timed alone</td></tr>
+<tr><td>No guidance</td><td>250</td><td>1.43 m shorter (1.08 to 1.78)</td><td>77 ms</td></tr>
+</table>
+<div class="take"><p>The learned policy does useful work during the search, but there is no evidence that it makes flights safer or that the hybrid is the best planner.</p></div>
+<p class="source">Equal iterations (1,000). Equal computing time was not tested in this round. Sources: results/v5_t8_random_guidance.csv, results/v5_t10_latency.csv</p>
+<aside>Random guidance is the control: it separates the value of the policy from the value of extra targeted samples.</aside>
+</section>

@@ -1,0 +1,12 @@
+<section id="system">
+<h2>The drone works from noisy sensors, not simulator labels</h2>
+<div class="row">
+<div class="card"><h3>Sense</h3><p>LiDAR to 12 m, a camera, a drifting position estimate and a map of fixed objects</p></div>
+<div class="card"><h3>Predict</h3><p>One Kalman filter per moving object joins both sensors and looks up to 2 s ahead</p></div>
+<div class="card"><h3>Decide</h3><p>One of seven methods picks a direction. Planners search again every second</p></div>
+<div class="card"><h3>Check</h3><p>55 candidate velocities are simulated. The closest safe one is flown</p></div>
+</div>
+<div class="take"><p>All seven methods share the same sensing, prediction, safety check, quadrotor and energy model, so only the navigation method differs.</p></div>
+<p class="source">A*, RRT, RRT*, potential field (APF), DQN, PPO, and RRT* guided by the PPO policy. Source: src/drone_nav/flight.py</p>
+<aside>True obstacle positions are used only to run the physics and score flights. The safety check is sampled. It is not a proof of safety. The camera looks for a known colour, which would not work on real objects.</aside>
+</section>

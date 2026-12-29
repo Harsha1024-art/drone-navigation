@@ -1,0 +1,12 @@
+<section id="prediction">
+<h2>Prediction helps outdoors, less where objects turn often</h2>
+<table>
+<tr><th>One second ahead</th><th>Onboard prediction</th><th>Assume it stays put</th><th>Difference (95% interval)</th></tr>
+<tr><td>Neighbourhood</td><td><b>0.56 m</b></td><td>0.74 m</td><td>−0.18 m (−0.22 to −0.15)</td></tr>
+<tr><td>Busy neighbourhood</td><td><b>0.85 m</b></td><td>1.03 m</td><td>−0.18 m (−0.21 to −0.15)</td></tr>
+<tr><td>Arena</td><td>0.62 m</td><td>0.62 m</td><td>+0.01 m (−0.02 to +0.04)</td></tr>
+</table>
+<div class="take"><p>Two seconds ahead in the arena the prediction was worse than assuming the object stays put: 1.33 m against 1.06 m. The filter assumes constant velocity.</p></div>
+<p class="source">Root-mean-square position error for all tracked objects in view, 80 flights. Source: results/v5_t9_prediction.csv</p>
+<aside>The baseline is deliberately simple. A prediction is only useful if it beats assuming the object does not move.</aside>
+</section>

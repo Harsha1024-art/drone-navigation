@@ -1,0 +1,18 @@
+<section id="ablation">
+<h2>Prediction and the safety check both prevent contact</h2>
+<div class="row">
+<div class="col" style="flex:1.7;gap:24px"><h3 style="margin-bottom:8px">Clean flights out of 50 busy missions, A*</h3>
+<div class="barrow"><p class="name" style="width:360px">Full system</p><div class="bar key" style="width:672px;height:44px"></div><p class="num">48</p></div>
+<div class="barrow"><p class="name" style="width:360px">LiDAR only</p><div class="bar" style="width:672px;height:44px"></div><p class="num">48</p></div>
+<div class="barrow"><p class="name" style="width:360px">No prediction</p><div class="bar" style="width:532px;height:44px"></div><p class="num">38</p></div>
+<div class="barrow"><p class="name" style="width:360px">No safety check</p><div class="bar" style="width:420px;height:44px"></div><p class="num">30</p></div>
+<div class="barrow"><p class="name" style="width:360px">Camera only</p><div class="bar" style="width:392px;height:44px"></div><p class="num">28</p></div>
+</div>
+<div class="col">
+<div class="card" style="flex:none"><h3>Without prediction</h3><p>10 fewer clean flights: 20 points (95% interval 6 to 34)</p></div>
+<div class="card" style="flex:none"><h3>Without the safety check</h3><p>18 fewer: 36 points (22 to 50)</p></div>
+</div>
+</div>
+<p class="source">The camera kept more distant objects tracked, but no benefit in flight was measured over LiDAR alone. Source: results/v5_t3_ablation.csv</p>
+<aside>Giving the drone the true object positions reached 50 of 50, so better sensing could still help a little. Do not claim the camera improves safety.</aside>
+</section>

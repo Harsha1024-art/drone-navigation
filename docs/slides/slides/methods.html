@@ -1,0 +1,20 @@
+<section id="methods">
+<h2>Route planners were far ahead of the learned policies</h2>
+<div class="row">
+<div class="col" style="flex:1.7;gap:16px"><h3 style="margin-bottom:8px">Clean flights out of 250</h3>
+<div class="barrow"><p class="name" style="width:360px">RRT*</p><div class="bar key" style="width:700px;height:44px"></div><p class="num">250</p></div>
+<div class="barrow"><p class="name" style="width:360px">PPO-guided RRT*</p><div class="bar key" style="width:700px;height:44px"></div><p class="num">250</p></div>
+<div class="barrow"><p class="name" style="width:360px">RRT</p><div class="bar key" style="width:694px;height:44px"></div><p class="num">248</p></div>
+<div class="barrow"><p class="name" style="width:360px">A*</p><div class="bar key" style="width:692px;height:44px"></div><p class="num">247</p></div>
+<div class="barrow"><p class="name" style="width:360px">PPO</p><div class="bar" style="width:521px;height:44px"></div><p class="num">186</p></div>
+<div class="barrow"><p class="name" style="width:360px">APF</p><div class="bar" style="width:468px;height:44px"></div><p class="num">167</p></div>
+<div class="barrow"><p class="name" style="width:360px">DQN</p><div class="bar" style="width:302px;height:44px"></div><p class="num">108</p></div>
+</div>
+<div class="col">
+<div class="card" style="flex:none"><h3>The top four are not ranked</h3><p>Their differences are within noise.</p></div>
+<div class="card" style="flex:none"><h3>Why the others failed</h3><p>They see a few metres and have no memory. Most of their failures were timeouts.</p></div>
+</div>
+</div>
+<p class="source">RRT* against PPO, APF and DQN: p &lt; 0.001 (paired, Holm-corrected). 250 of 250 still allows a true rate of 98.5%. Source: docs/v5_tables.md</p>
+<aside>RRT planned fastest, about 6 ms, and the rule fixed before the test selects it. Its routes used about 29 percent more modeled energy than A star. Ground crashes: DQN 27, PPO 2, RRT 2, A star 1, APF 1.</aside>
+</section>

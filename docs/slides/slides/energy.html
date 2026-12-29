@@ -1,0 +1,18 @@
+<section id="energy">
+<h2>Hovering costs most, so faster and shorter flights save energy</h2>
+<div class="row">
+<div class="card" style="flex:1.3"><h3>A* at different speeds, busy missions</h3>
+<table>
+<tr><th>Speed</th><th>Modeled energy</th><th>Clean of 50</th></tr>
+<tr><td>1.15 m/s</td><td>5.46 kJ</td><td>48</td></tr>
+<tr><td>2.2 m/s</td><td><b>3.15 kJ</b></td><td>48</td></tr>
+<tr><td>3.0 m/s</td><td>2.56 kJ</td><td><b>43</b></td></tr>
+</table></div>
+<div class="col">
+<div class="card" style="flex:none"><h3>Battery-aware flight</h3><p>On a small 3.3 kJ battery, the energy logic finished 32 of 50 missions and landed 16 early. Without it, 47 ran out in the air.</p></div>
+<div class="card" style="flex:none"><h3>Not perfect</h3><p>With the logic on, 2 flights still ran out.</p></div>
+</div>
+</div>
+<p class="source">Energy is modeled from rotor thrust, not measured on hardware. Sources: results/v5_t7_speed.csv, results/v5_t6_battery.csv</p>
+<aside>Hover takes about 100 watts in the model. Energy averages cover clean flights. The model leaves out aerodynamic effects that matter more at higher speed, so the 3 metre per second figure is the least certain.</aside>
+</section>

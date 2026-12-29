@@ -42,3 +42,17 @@ This includes a rerun of all 90 first-round benchmark rows, which must match exa
 - MuJoCo renderers must be closed before new ones are made in the same process.
 - The original Windows project is unavailable, and the AirSim study's files were never supplied. Neither contributes a number here.
 - Rounds 1 to 4: `docs/rounds_1_to_4_report.md` and `docs/rounds_1_to_4_reproduce.md`.
+
+## Deliverables
+
+| | |
+|---|---|
+| Application | `launch_app.command`, `docs/application_guide.md`, clean start in `docs/clean_start.md` |
+| Final video | `results/final_video.mp4`, how it was made in `docs/final_video.md` |
+| Report | `CAPSTONE_REPORT.md` |
+| Research paper | [Claude Doc](https://claude.ai/artifact/L7V42bF5Twkyd8CA7hwQ2s), private to Sai; copy of 29 December in `docs/research_paper.md` |
+| Slides | [Claude Slides deck](https://claude.ai/artifact/RY36kDQ1C33wyLNiBZKPYf), private to Sai; source of 29 December in `docs/slides/` |
+| Backup | `backups/project_final_20261229.tar.gz` with its `.sha256`; contains everything except the Python environment, logs and older backups |
+| Viva questions | `docs/viva_questions.md` |
+
+The research paper still needs author names, a venue's format and the supervisor's review.
