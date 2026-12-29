@@ -1,0 +1,981 @@
+{
+  "label": "New macOS reconstruction result; not from the unavailable Windows project",
+  "data_file": "results/v5_t9_prediction.csv",
+  "command": "PYTHONPATH=src .venv/bin/python scripts/evaluate_prediction.py --jobs arena:501-540 kollwitz:1-20 kollwitz-busy:1-20 --output results/v5_t9_prediction.csv",
+  "case_defaults": {
+    "arm": "default",
+    "margin": 0.24,
+    "replan_period_s": null,
+    "obstacle_source": "truth",
+    "adoption": "improve",
+    "fresh_check": true,
+    "max_steps": 1600,
+    "random_start": false,
+    "varied_course": false,
+    "vehicle": "point_force",
+    "range_gate": false,
+    "track_timeout_s": null,
+    "rrt_iterations": 2500,
+    "rrt_star_iterations": 3500,
+    "hybrid_iterations": 1200,
+    "hybrid_policy": "ppo",
+    "hybrid_ray_model": "approximate",
+    "dqn_model": "models/dqn_seed_44.npz",
+    "ppo_model": "models/ppo_seed_44.npz",
+    "static_avoid_radius": 0.8,
+    "avoid_mode": "push",
+    "hold_gate": true,
+    "without_movers": false,
+    "policy_interval": 1,
+    "policy_mode": "argmax",
+    "perception": null
+  },
+  "config": {
+    "arguments": {
+      "jobs": [
+        "arena:501-540",
+        "kollwitz:1-20",
+        "kollwitz-busy:1-20"
+      ],
+      "accel": null,
+      "repeat": null,
+      "brief": false,
+      "output": "results/v5_t9_prediction.csv"
+    },
+    "summary": {
+      "arena": {
+        "object_samples": 18339,
+        "visible": 13631,
+        "hidden": 4708,
+        "flights": 40,
+        "lidar": {
+          "tracked_visible": 0.9171007262856724,
+          "tracked_hidden": 0.3884876805437553,
+          "false_tracks_per_sample": 0.010023584905660377,
+          "tracked_0_3m": 0.9698216735253772,
+          "tracked_3_6m": 0.9608740587627344,
+          "tracked_6_10m": 0.7049114331723028,
+          "position_rmse_m": 0.21495725261540688,
+          "inside_95_ellipsoid": 0.9446444284457244,
+          "still_rmse_0.5s": 0.37677617603592417,
+          "kalman_rmse_0.5s": 0.3769154480999667,
+          "still_rmse_1.0s": 0.6201787801813675,
+          "kalman_rmse_1.0s": 0.6403301199429865,
+          "still_rmse_2.0s": 1.066630929356562,
+          "kalman_rmse_2.0s": 1.3504945121328764,
+          "moving_still_rmse_1.0s": 0.6991297090986888,
+          "moving_kalman_rmse_1.0s": 0.6201340699179548
+        },
+        "camera": {
+          "tracked_visible": 0.3216198371359401,
+          "tracked_hidden": 0.12977909940526763,
+          "false_tracks_per_sample": 0.1332547169811321,
+          "tracked_0_3m": 0.3152720621856424,
+          "tracked_3_6m": 0.32718145578030416,
+          "tracked_6_10m": 0.3176328502415459,
+          "position_rmse_m": 0.46802060281343033,
+          "inside_95_ellipsoid": 0.9737682481751825,
+          "still_rmse_0.5s": 0.5964187279188318,
+          "kalman_rmse_0.5s": 0.6198388691903115,
+          "still_rmse_1.0s": 0.7913299149286276,
+          "kalman_rmse_1.0s": 0.9057333652605318,
+          "still_rmse_2.0s": 1.1593536312863408,
+          "kalman_rmse_2.0s": 1.639740152493208,
+          "moving_still_rmse_1.0s": 0.884366102096073,
+          "moving_kalman_rmse_1.0s": 0.9400827055053881
+        },
+        "fusion": {
+          "tracked_visible": 0.9378622258088182,
+          "tracked_hidden": 0.4522090059473237,
+          "false_tracks_per_sample": 0.05660377358490566,
+          "tracked_0_3m": 0.9698216735253772,
+          "tracked_3_6m": 0.9692898272552783,
+          "tracked_6_10m": 0.7958937198067633,
+          "position_rmse_m": 0.2079157971314554,
+          "inside_95_ellipsoid": 0.9510325406758448,
+          "still_rmse_0.5s": 0.3707576958294186,
+          "kalman_rmse_0.5s": 0.36413009392300366,
+          "still_rmse_1.0s": 0.6159000308153796,
+          "kalman_rmse_1.0s": 0.6236283456336673,
+          "still_rmse_2.0s": 1.062983094040049,
+          "kalman_rmse_2.0s": 1.330157053962264,
+          "moving_still_rmse_1.0s": 0.6946403595243308,
+          "moving_kalman_rmse_1.0s": 0.6011213171303
+        }
+      },
+      "kollwitz": {
+        "object_samples": 22188,
+        "visible": 21451,
+        "hidden": 737,
+        "flights": 20,
+        "lidar": {
+          "tracked_visible": 0.8578154864575078,
+          "tracked_hidden": 0.13025780189959293,
+          "false_tracks_per_sample": 0.07791798107255521,
+          "tracked_0_3m": 0.9682305912055544,
+          "tracked_3_6m": 0.9782687871797985,
+          "tracked_6_10m": 0.6789305571986277,
+          "position_rmse_m": 0.2506539367935542,
+          "inside_95_ellipsoid": 0.9508178903320472,
+          "still_rmse_0.5s": 0.44331950692209704,
+          "kalman_rmse_0.5s": 0.3815917056760662,
+          "still_rmse_1.0s": 0.7499144845383561,
+          "kalman_rmse_1.0s": 0.5851335598134458,
+          "still_rmse_2.0s": 1.37629059194465,
+          "kalman_rmse_2.0s": 1.17596830257238,
+          "moving_still_rmse_1.0s": 0.9262627321501,
+          "moving_kalman_rmse_1.0s": 0.6103638091633887
+        },
+        "camera": {
+          "tracked_visible": 0.31052165400214443,
+          "tracked_hidden": 0.054274084124830396,
+          "false_tracks_per_sample": 0.10042060988433228,
+          "tracked_0_3m": 0.2026088786029876,
+          "tracked_3_6m": 0.3446643195338109,
+          "tracked_6_10m": 0.3381048148586301,
+          "position_rmse_m": 0.49114250471573695,
+          "inside_95_ellipsoid": 0.9876895361056899,
+          "still_rmse_0.5s": 0.6185673334096842,
+          "kalman_rmse_0.5s": 0.54031483299734,
+          "still_rmse_1.0s": 0.8626626000814817,
+          "kalman_rmse_1.0s": 0.6934969829664553,
+          "still_rmse_2.0s": 1.4210588621849292,
+          "kalman_rmse_2.0s": 1.235036457252024,
+          "moving_still_rmse_1.0s": 1.0106252264639388,
+          "moving_kalman_rmse_1.0s": 0.6950343221258185
+        },
+        "fusion": {
+          "tracked_visible": 0.9145494382546269,
+          "tracked_hidden": 0.16689280868385345,
+          "false_tracks_per_sample": 0.1195583596214511,
+          "tracked_0_3m": 0.9682305912055544,
+          "tracked_3_6m": 0.9888308850309578,
+          "tracked_6_10m": 0.8124926061753224,
+          "position_rmse_m": 0.24328472159602474,
+          "inside_95_ellipsoid": 0.9626363543684372,
+          "still_rmse_0.5s": 0.4324631748285998,
+          "kalman_rmse_0.5s": 0.3604945819305535,
+          "still_rmse_1.0s": 0.7381414273375818,
+          "kalman_rmse_1.0s": 0.5567950145192535,
+          "still_rmse_2.0s": 1.3634595811471493,
+          "kalman_rmse_2.0s": 1.1442134341784445,
+          "moving_still_rmse_1.0s": 0.909957008887759,
+          "moving_kalman_rmse_1.0s": 0.5775509457097844
+        }
+      },
+      "kollwitz-busy": {
+        "object_samples": 46768,
+        "visible": 44637,
+        "hidden": 2131,
+        "flights": 20,
+        "lidar": {
+          "tracked_visible": 0.8507740215516276,
+          "tracked_hidden": 0.17925856405443455,
+          "false_tracks_per_sample": 0.08361891706648389,
+          "tracked_0_3m": 0.9635261481557588,
+          "tracked_3_6m": 0.9703112817129491,
+          "tracked_6_10m": 0.6814562626983691,
+          "position_rmse_m": 0.2830646351307084,
+          "inside_95_ellipsoid": 0.9265588792921845,
+          "still_rmse_0.5s": 0.5980707959848514,
+          "kalman_rmse_0.5s": 0.5043977610120685,
+          "still_rmse_1.0s": 1.034623945410933,
+          "kalman_rmse_1.0s": 0.8640645567228428,
+          "still_rmse_2.0s": 1.8608725227890992,
+          "kalman_rmse_2.0s": 1.894626729471344,
+          "moving_still_rmse_1.0s": 1.1615051623588515,
+          "moving_kalman_rmse_1.0s": 0.8656208102268131
+        },
+        "camera": {
+          "tracked_visible": 0.31061675291798285,
+          "tracked_hidden": 0.05631159080244017,
+          "false_tracks_per_sample": 0.32262802310780375,
+          "tracked_0_3m": 0.29590054453919656,
+          "tracked_3_6m": 0.35242607809032567,
+          "tracked_6_10m": 0.28037999011586406,
+          "position_rmse_m": 0.5362203558569376,
+          "inside_95_ellipsoid": 0.9471330688784709,
+          "still_rmse_0.5s": 0.7843235317360483,
+          "kalman_rmse_0.5s": 0.7210812209294211,
+          "still_rmse_1.0s": 1.167852080400749,
+          "kalman_rmse_1.0s": 1.1149300977465633,
+          "still_rmse_2.0s": 1.954729144805702,
+          "kalman_rmse_2.0s": 2.192172055565509,
+          "moving_still_rmse_1.0s": 1.2889553245757337,
+          "moving_kalman_rmse_1.0s": 1.1443845801665722
+        },
+        "fusion": {
+          "tracked_visible": 0.8924210856464369,
+          "tracked_hidden": 0.20929141248240263,
+          "false_tracks_per_sample": 0.26055027905610495,
+          "tracked_0_3m": 0.9633206616664954,
+          "tracked_3_6m": 0.9788280453427698,
+          "tracked_6_10m": 0.7756850255340179,
+          "position_rmse_m": 0.27533010030926924,
+          "inside_95_ellipsoid": 0.9324212376051211,
+          "still_rmse_0.5s": 0.5910550259676349,
+          "kalman_rmse_0.5s": 0.49104932485309927,
+          "still_rmse_1.0s": 1.0273202251409037,
+          "kalman_rmse_1.0s": 0.8507235345954334,
+          "still_rmse_2.0s": 1.853107045283753,
+          "kalman_rmse_2.0s": 1.8843490052345813,
+          "moving_still_rmse_1.0s": 1.154710387293977,
+          "moving_kalman_rmse_1.0s": 0.8535772484767704
+        }
+      }
+    },
+    "flights": [
+      {
+        "environment": "arena",
+        "seed": 501,
+        "samples": 76,
+        "outcome": "completed",
+        "lidar_false_tracks": 0,
+        "camera_false_tracks": 0,
+        "fusion_false_tracks": 0
+      },
+      {
+        "environment": "arena",
+        "seed": 502,
+        "samples": 73,
+        "outcome": "completed",
+        "lidar_false_tracks": 0,
+        "camera_false_tracks": 0,
+        "fusion_false_tracks": 0
+      },
+      {
+        "environment": "arena",
+        "seed": 503,
+        "samples": 77,
+        "outcome": "completed",
+        "lidar_false_tracks": 0,
+        "camera_false_tracks": 0,
+        "fusion_false_tracks": 0
+      },
+      {
+        "environment": "arena",
+        "seed": 504,
+        "samples": 114,
+        "outcome": "completed",
+        "lidar_false_tracks": 0,
+        "camera_false_tracks": 30,
+        "fusion_false_tracks": 3
+      },
+      {
+        "environment": "arena",
+        "seed": 505,
+        "samples": 99,
+        "outcome": "completed",
+        "lidar_false_tracks": 0,
+        "camera_false_tracks": 33,
+        "fusion_false_tracks": 30
+      },
+      {
+        "environment": "arena",
+        "seed": 506,
+        "samples": 73,
+        "outcome": "completed",
+        "lidar_false_tracks": 0,
+        "camera_false_tracks": 69,
+        "fusion_false_tracks": 13
+      },
+      {
+        "environment": "arena",
+        "seed": 507,
+        "samples": 61,
+        "outcome": "completed",
+        "lidar_false_tracks": 0,
+        "camera_false_tracks": 17,
+        "fusion_false_tracks": 12
+      },
+      {
+        "environment": "arena",
+        "seed": 508,
+        "samples": 79,
+        "outcome": "completed",
+        "lidar_false_tracks": 0,
+        "camera_false_tracks": 24,
+        "fusion_false_tracks": 7
+      },
+      {
+        "environment": "arena",
+        "seed": 509,
+        "samples": 108,
+        "outcome": "completed",
+        "lidar_false_tracks": 7,
+        "camera_false_tracks": 32,
+        "fusion_false_tracks": 4
+      },
+      {
+        "environment": "arena",
+        "seed": 510,
+        "samples": 103,
+        "outcome": "completed",
+        "lidar_false_tracks": 0,
+        "camera_false_tracks": 0,
+        "fusion_false_tracks": 0
+      },
+      {
+        "environment": "arena",
+        "seed": 511,
+        "samples": 96,
+        "outcome": "completed",
+        "lidar_false_tracks": 0,
+        "camera_false_tracks": 16,
+        "fusion_false_tracks": 16
+      },
+      {
+        "environment": "arena",
+        "seed": 512,
+        "samples": 106,
+        "outcome": "completed",
+        "lidar_false_tracks": 3,
+        "camera_false_tracks": 3,
+        "fusion_false_tracks": 3
+      },
+      {
+        "environment": "arena",
+        "seed": 513,
+        "samples": 85,
+        "outcome": "completed",
+        "lidar_false_tracks": 0,
+        "camera_false_tracks": 6,
+        "fusion_false_tracks": 4
+      },
+      {
+        "environment": "arena",
+        "seed": 514,
+        "samples": 129,
+        "outcome": "completed",
+        "lidar_false_tracks": 0,
+        "camera_false_tracks": 0,
+        "fusion_false_tracks": 3
+      },
+      {
+        "environment": "arena",
+        "seed": 515,
+        "samples": 74,
+        "outcome": "completed",
+        "lidar_false_tracks": 0,
+        "camera_false_tracks": 0,
+        "fusion_false_tracks": 0
+      },
+      {
+        "environment": "arena",
+        "seed": 516,
+        "samples": 62,
+        "outcome": "completed",
+        "lidar_false_tracks": 0,
+        "camera_false_tracks": 0,
+        "fusion_false_tracks": 0
+      },
+      {
+        "environment": "arena",
+        "seed": 517,
+        "samples": 73,
+        "outcome": "completed",
+        "lidar_false_tracks": 0,
+        "camera_false_tracks": 5,
+        "fusion_false_tracks": 0
+      },
+      {
+        "environment": "arena",
+        "seed": 518,
+        "samples": 100,
+        "outcome": "completed",
+        "lidar_false_tracks": 6,
+        "camera_false_tracks": 30,
+        "fusion_false_tracks": 0
+      },
+      {
+        "environment": "arena",
+        "seed": 519,
+        "samples": 102,
+        "outcome": "completed",
+        "lidar_false_tracks": 0,
+        "camera_false_tracks": 11,
+        "fusion_false_tracks": 11
+      },
+      {
+        "environment": "arena",
+        "seed": 520,
+        "samples": 58,
+        "outcome": "completed",
+        "lidar_false_tracks": 0,
+        "camera_false_tracks": 10,
+        "fusion_false_tracks": 0
+      },
+      {
+        "environment": "arena",
+        "seed": 521,
+        "samples": 66,
+        "outcome": "completed",
+        "lidar_false_tracks": 1,
+        "camera_false_tracks": 0,
+        "fusion_false_tracks": 1
+      },
+      {
+        "environment": "arena",
+        "seed": 522,
+        "samples": 81,
+        "outcome": "completed",
+        "lidar_false_tracks": 4,
+        "camera_false_tracks": 21,
+        "fusion_false_tracks": 31
+      },
+      {
+        "environment": "arena",
+        "seed": 523,
+        "samples": 80,
+        "outcome": "completed",
+        "lidar_false_tracks": 0,
+        "camera_false_tracks": 2,
+        "fusion_false_tracks": 2
+      },
+      {
+        "environment": "arena",
+        "seed": 524,
+        "samples": 109,
+        "outcome": "completed",
+        "lidar_false_tracks": 0,
+        "camera_false_tracks": 0,
+        "fusion_false_tracks": 0
+      },
+      {
+        "environment": "arena",
+        "seed": 525,
+        "samples": 85,
+        "outcome": "completed",
+        "lidar_false_tracks": 2,
+        "camera_false_tracks": 11,
+        "fusion_false_tracks": 2
+      },
+      {
+        "environment": "arena",
+        "seed": 526,
+        "samples": 86,
+        "outcome": "completed",
+        "lidar_false_tracks": 3,
+        "camera_false_tracks": 0,
+        "fusion_false_tracks": 3
+      },
+      {
+        "environment": "arena",
+        "seed": 527,
+        "samples": 84,
+        "outcome": "completed",
+        "lidar_false_tracks": 0,
+        "camera_false_tracks": 0,
+        "fusion_false_tracks": 0
+      },
+      {
+        "environment": "arena",
+        "seed": 528,
+        "samples": 67,
+        "outcome": "completed",
+        "lidar_false_tracks": 0,
+        "camera_false_tracks": 25,
+        "fusion_false_tracks": 0
+      },
+      {
+        "environment": "arena",
+        "seed": 529,
+        "samples": 86,
+        "outcome": "completed",
+        "lidar_false_tracks": 0,
+        "camera_false_tracks": 0,
+        "fusion_false_tracks": 4
+      },
+      {
+        "environment": "arena",
+        "seed": 530,
+        "samples": 65,
+        "outcome": "completed",
+        "lidar_false_tracks": 0,
+        "camera_false_tracks": 0,
+        "fusion_false_tracks": 0
+      },
+      {
+        "environment": "arena",
+        "seed": 531,
+        "samples": 67,
+        "outcome": "completed",
+        "lidar_false_tracks": 0,
+        "camera_false_tracks": 3,
+        "fusion_false_tracks": 3
+      },
+      {
+        "environment": "arena",
+        "seed": 532,
+        "samples": 88,
+        "outcome": "completed",
+        "lidar_false_tracks": 0,
+        "camera_false_tracks": 8,
+        "fusion_false_tracks": 0
+      },
+      {
+        "environment": "arena",
+        "seed": 533,
+        "samples": 66,
+        "outcome": "completed",
+        "lidar_false_tracks": 0,
+        "camera_false_tracks": 34,
+        "fusion_false_tracks": 14
+      },
+      {
+        "environment": "arena",
+        "seed": 534,
+        "samples": 67,
+        "outcome": "completed",
+        "lidar_false_tracks": 0,
+        "camera_false_tracks": 25,
+        "fusion_false_tracks": 0
+      },
+      {
+        "environment": "arena",
+        "seed": 535,
+        "samples": 62,
+        "outcome": "completed",
+        "lidar_false_tracks": 7,
+        "camera_false_tracks": 0,
+        "fusion_false_tracks": 9
+      },
+      {
+        "environment": "arena",
+        "seed": 536,
+        "samples": 76,
+        "outcome": "completed",
+        "lidar_false_tracks": 0,
+        "camera_false_tracks": 0,
+        "fusion_false_tracks": 0
+      },
+      {
+        "environment": "arena",
+        "seed": 537,
+        "samples": 125,
+        "outcome": "completed",
+        "lidar_false_tracks": 1,
+        "camera_false_tracks": 8,
+        "fusion_false_tracks": 17
+      },
+      {
+        "environment": "arena",
+        "seed": 538,
+        "samples": 83,
+        "outcome": "completed",
+        "lidar_false_tracks": 0,
+        "camera_false_tracks": 12,
+        "fusion_false_tracks": 0
+      },
+      {
+        "environment": "arena",
+        "seed": 539,
+        "samples": 73,
+        "outcome": "completed",
+        "lidar_false_tracks": 0,
+        "camera_false_tracks": 17,
+        "fusion_false_tracks": 0
+      },
+      {
+        "environment": "arena",
+        "seed": 540,
+        "samples": 128,
+        "outcome": "completed",
+        "lidar_false_tracks": 0,
+        "camera_false_tracks": 0,
+        "fusion_false_tracks": 0
+      },
+      {
+        "environment": "kollwitz",
+        "seed": 1,
+        "samples": 315,
+        "outcome": "completed",
+        "lidar_false_tracks": 295,
+        "camera_false_tracks": 58,
+        "fusion_false_tracks": 316
+      },
+      {
+        "environment": "kollwitz",
+        "seed": 2,
+        "samples": 312,
+        "outcome": "completed",
+        "lidar_false_tracks": 0,
+        "camera_false_tracks": 55,
+        "fusion_false_tracks": 0
+      },
+      {
+        "environment": "kollwitz",
+        "seed": 3,
+        "samples": 444,
+        "outcome": "completed",
+        "lidar_false_tracks": 0,
+        "camera_false_tracks": 46,
+        "fusion_false_tracks": 22
+      },
+      {
+        "environment": "kollwitz",
+        "seed": 4,
+        "samples": 512,
+        "outcome": "completed",
+        "lidar_false_tracks": 0,
+        "camera_false_tracks": 2,
+        "fusion_false_tracks": 0
+      },
+      {
+        "environment": "kollwitz",
+        "seed": 5,
+        "samples": 407,
+        "outcome": "completed",
+        "lidar_false_tracks": 4,
+        "camera_false_tracks": 20,
+        "fusion_false_tracks": 16
+      },
+      {
+        "environment": "kollwitz",
+        "seed": 6,
+        "samples": 445,
+        "outcome": "completed",
+        "lidar_false_tracks": 0,
+        "camera_false_tracks": 12,
+        "fusion_false_tracks": 12
+      },
+      {
+        "environment": "kollwitz",
+        "seed": 7,
+        "samples": 496,
+        "outcome": "completed",
+        "lidar_false_tracks": 100,
+        "camera_false_tracks": 3,
+        "fusion_false_tracks": 101
+      },
+      {
+        "environment": "kollwitz",
+        "seed": 8,
+        "samples": 503,
+        "outcome": "completed",
+        "lidar_false_tracks": 0,
+        "camera_false_tracks": 52,
+        "fusion_false_tracks": 34
+      },
+      {
+        "environment": "kollwitz",
+        "seed": 9,
+        "samples": 360,
+        "outcome": "completed",
+        "lidar_false_tracks": 0,
+        "camera_false_tracks": 39,
+        "fusion_false_tracks": 2
+      },
+      {
+        "environment": "kollwitz",
+        "seed": 10,
+        "samples": 476,
+        "outcome": "completed",
+        "lidar_false_tracks": 7,
+        "camera_false_tracks": 97,
+        "fusion_false_tracks": 90
+      },
+      {
+        "environment": "kollwitz",
+        "seed": 11,
+        "samples": 570,
+        "outcome": "completed",
+        "lidar_false_tracks": 157,
+        "camera_false_tracks": 43,
+        "fusion_false_tracks": 183
+      },
+      {
+        "environment": "kollwitz",
+        "seed": 12,
+        "samples": 413,
+        "outcome": "completed",
+        "lidar_false_tracks": 1,
+        "camera_false_tracks": 27,
+        "fusion_false_tracks": 4
+      },
+      {
+        "environment": "kollwitz",
+        "seed": 13,
+        "samples": 672,
+        "outcome": "completed",
+        "lidar_false_tracks": 155,
+        "camera_false_tracks": 78,
+        "fusion_false_tracks": 174
+      },
+      {
+        "environment": "kollwitz",
+        "seed": 14,
+        "samples": 517,
+        "outcome": "completed",
+        "lidar_false_tracks": 0,
+        "camera_false_tracks": 78,
+        "fusion_false_tracks": 64
+      },
+      {
+        "environment": "kollwitz",
+        "seed": 15,
+        "samples": 444,
+        "outcome": "completed",
+        "lidar_false_tracks": 1,
+        "camera_false_tracks": 40,
+        "fusion_false_tracks": 8
+      },
+      {
+        "environment": "kollwitz",
+        "seed": 16,
+        "samples": 561,
+        "outcome": "completed",
+        "lidar_false_tracks": 1,
+        "camera_false_tracks": 57,
+        "fusion_false_tracks": 4
+      },
+      {
+        "environment": "kollwitz",
+        "seed": 17,
+        "samples": 355,
+        "outcome": "completed",
+        "lidar_false_tracks": 0,
+        "camera_false_tracks": 15,
+        "fusion_false_tracks": 0
+      },
+      {
+        "environment": "kollwitz",
+        "seed": 18,
+        "samples": 417,
+        "outcome": "completed",
+        "lidar_false_tracks": 0,
+        "camera_false_tracks": 76,
+        "fusion_false_tracks": 0
+      },
+      {
+        "environment": "kollwitz",
+        "seed": 19,
+        "samples": 499,
+        "outcome": "completed",
+        "lidar_false_tracks": 17,
+        "camera_false_tracks": 36,
+        "fusion_false_tracks": 38
+      },
+      {
+        "environment": "kollwitz",
+        "seed": 20,
+        "samples": 792,
+        "outcome": "completed",
+        "lidar_false_tracks": 3,
+        "camera_false_tracks": 121,
+        "fusion_false_tracks": 69
+      },
+      {
+        "environment": "kollwitz-busy",
+        "seed": 1,
+        "samples": 349,
+        "outcome": "completed",
+        "lidar_false_tracks": 291,
+        "camera_false_tracks": 212,
+        "fusion_false_tracks": 437
+      },
+      {
+        "environment": "kollwitz-busy",
+        "seed": 2,
+        "samples": 330,
+        "outcome": "completed",
+        "lidar_false_tracks": 22,
+        "camera_false_tracks": 84,
+        "fusion_false_tracks": 97
+      },
+      {
+        "environment": "kollwitz-busy",
+        "seed": 3,
+        "samples": 462,
+        "outcome": "completed",
+        "lidar_false_tracks": 4,
+        "camera_false_tracks": 168,
+        "fusion_false_tracks": 62
+      },
+      {
+        "environment": "kollwitz-busy",
+        "seed": 4,
+        "samples": 584,
+        "outcome": "completed",
+        "lidar_false_tracks": 5,
+        "camera_false_tracks": 91,
+        "fusion_false_tracks": 50
+      },
+      {
+        "environment": "kollwitz-busy",
+        "seed": 5,
+        "samples": 472,
+        "outcome": "completed_with_contact",
+        "lidar_false_tracks": 24,
+        "camera_false_tracks": 221,
+        "fusion_false_tracks": 152
+      },
+      {
+        "environment": "kollwitz-busy",
+        "seed": 6,
+        "samples": 464,
+        "outcome": "completed",
+        "lidar_false_tracks": 1,
+        "camera_false_tracks": 188,
+        "fusion_false_tracks": 158
+      },
+      {
+        "environment": "kollwitz-busy",
+        "seed": 7,
+        "samples": 567,
+        "outcome": "completed",
+        "lidar_false_tracks": 148,
+        "camera_false_tracks": 250,
+        "fusion_false_tracks": 290
+      },
+      {
+        "environment": "kollwitz-busy",
+        "seed": 8,
+        "samples": 510,
+        "outcome": "completed",
+        "lidar_false_tracks": 28,
+        "camera_false_tracks": 72,
+        "fusion_false_tracks": 59
+      },
+      {
+        "environment": "kollwitz-busy",
+        "seed": 9,
+        "samples": 427,
+        "outcome": "completed",
+        "lidar_false_tracks": 14,
+        "camera_false_tracks": 250,
+        "fusion_false_tracks": 111
+      },
+      {
+        "environment": "kollwitz-busy",
+        "seed": 10,
+        "samples": 472,
+        "outcome": "completed",
+        "lidar_false_tracks": 11,
+        "camera_false_tracks": 134,
+        "fusion_false_tracks": 73
+      },
+      {
+        "environment": "kollwitz-busy",
+        "seed": 11,
+        "samples": 613,
+        "outcome": "completed",
+        "lidar_false_tracks": 52,
+        "camera_false_tracks": 198,
+        "fusion_false_tracks": 125
+      },
+      {
+        "environment": "kollwitz-busy",
+        "seed": 12,
+        "samples": 457,
+        "outcome": "completed",
+        "lidar_false_tracks": 1,
+        "camera_false_tracks": 161,
+        "fusion_false_tracks": 137
+      },
+      {
+        "environment": "kollwitz-busy",
+        "seed": 13,
+        "samples": 708,
+        "outcome": "completed",
+        "lidar_false_tracks": 142,
+        "camera_false_tracks": 50,
+        "fusion_false_tracks": 183
+      },
+      {
+        "environment": "kollwitz-busy",
+        "seed": 14,
+        "samples": 531,
+        "outcome": "ground_crash",
+        "lidar_false_tracks": 18,
+        "camera_false_tracks": 251,
+        "fusion_false_tracks": 148
+      },
+      {
+        "environment": "kollwitz-busy",
+        "seed": 15,
+        "samples": 471,
+        "outcome": "completed",
+        "lidar_false_tracks": 14,
+        "camera_false_tracks": 165,
+        "fusion_false_tracks": 130
+      },
+      {
+        "environment": "kollwitz-busy",
+        "seed": 16,
+        "samples": 628,
+        "outcome": "completed",
+        "lidar_false_tracks": 8,
+        "camera_false_tracks": 71,
+        "fusion_false_tracks": 57
+      },
+      {
+        "environment": "kollwitz-busy",
+        "seed": 17,
+        "samples": 364,
+        "outcome": "completed",
+        "lidar_false_tracks": 4,
+        "camera_false_tracks": 141,
+        "fusion_false_tracks": 59
+      },
+      {
+        "environment": "kollwitz-busy",
+        "seed": 18,
+        "samples": 453,
+        "outcome": "completed",
+        "lidar_false_tracks": 38,
+        "camera_false_tracks": 263,
+        "fusion_false_tracks": 126
+      },
+      {
+        "environment": "kollwitz-busy",
+        "seed": 19,
+        "samples": 497,
+        "outcome": "completed",
+        "lidar_false_tracks": 12,
+        "camera_false_tracks": 169,
+        "fusion_false_tracks": 92
+      },
+      {
+        "environment": "kollwitz-busy",
+        "seed": 20,
+        "samples": 854,
+        "outcome": "completed",
+        "lidar_false_tracks": 17,
+        "camera_false_tracks": 156,
+        "fusion_false_tracks": 115
+      }
+    ]
+  },
+  "rows": 87295,
+  "wall_time_s": 151.3,
+  "mujoco": "3.17.0",
+  "numpy": "2.5.5",
+  "machine": "arm64",
+  "sha256": {
+    "src/drone_nav/__init__.py": "a15cf231ffd99c90803b1dc769d90cf60c7a0b5c2cdbffdb735d3c2089812712",
+    "src/drone_nav/apf.py": "9230549f7ddd75aeeb4536c1c2beffd54791ac310735793888ad079a415bdeae",
+    "src/drone_nav/camera.py": "9f3a52a0edee551f653a282d0e392bd86e9a1ecd80c807a0a2722df423006a7b",
+    "src/drone_nav/city.py": "7525b51770b109d23d1571d5a4b45cc6275f74c5018b85915f6849ad4a92deb5",
+    "src/drone_nav/energy.py": "88660021bd685dbfb008b9dd597bdfb3adbf7610ecf5a2c0b0bf74f469bb99eb",
+    "src/drone_nav/experiment.py": "c90dad278d4eacd0f49378feff1b18c5d0eb24e44f2cd60a2440c4443770d24b",
+    "src/drone_nav/fast_env.py": "466822d23f709a354e18e9a2d9a7ace4ebb6ebea27ab3694f3ff3b276ca0e115",
+    "src/drone_nav/flight.py": "69d0b75175cfc9e317dc8fb2140fd20bc23838fc2b9539573e8fcd61b20daf84",
+    "src/drone_nav/layout.py": "3e004af2b87c39e3850e94e86859ea2926511d2d3d4c9c3e613cff0e8e4616c8",
+    "src/drone_nav/looks.py": "816a2a8a9852de3e8fa0fbafff891d65ad86cb1236708a938217178a6c096639",
+    "src/drone_nav/nav_env.py": "549bad0c0377e2b7ec0040634d3be81a2811e2d53bae3c977a244b321a04931e",
+    "src/drone_nav/numpy_rl.py": "c214d9db48fc91afa581aabb9dd93232e642ed533155cc82eaead9de2db37d98",
+    "src/drone_nav/operator_app.py": "66f0e94a2d276c9d47ef12cf3cf25eda4fcca01c6e28cbb04a40800b1dd4a01f",
+    "src/drone_nav/perception.py": "2069041fc4121dd76e3ee4fa5846f9f3e119cf0f8926d9244e77784eb777ae73",
+    "src/drone_nav/pilot.py": "a30c65476a00c0801838f8f5051100e2111e93c4031f76ba3461ce728238890b",
+    "src/drone_nav/planning.py": "94338ca12226a680b93b4267519b6f25c4ad3552238d4676851969e295e9d377",
+    "src/drone_nav/replanning.py": "833e7b1ce95cdad914c281ced602ab735a3143b5934286df6205eb1e28a95ade",
+    "src/drone_nav/rl_env.py": "0b62b70e944bbc4d52b79c9f9dc0ad0223e11aa4d9f26eeaa022fedd3df505a7",
+    "src/drone_nav/safety.py": "82c17b0104e223e53c9f9c710ed04353663a7e68727c8bb9ba34f231b465399e",
+    "src/drone_nav/scenario.py": "0dc8a4823111e06a8efa529d2e7484dba1b29281c2db67c2bf406effb8d018f9",
+    "src/drone_nav/scene.py": "c9f4bbba4410521578a8108ee9132c7c45ed4725c41c6fa85c295afc449f8de9",
+    "src/drone_nav/sensing.py": "97347802d86ca664a125b0aeec4734b6e394b78f5b92da35fe725cacfe1e624b",
+    "src/drone_nav/vehicle.py": "cf4aed3131ef42c07e1db105c081854ef65c49b5d941b5d72cc7c543d988e7a9",
+    "models/uav_scene.xml": "d64f1adfec0a8a4302ada8379004098bda163939ec6070e384e36918e86eacd0"
+  }
+}

@@ -66,7 +66,7 @@ Benchmark seeds 1-5 were also used in the pilot, and their failures were inspect
 
 ### 6.1 Replanning and planning margin
 
-![Clean reaches by planner](results/figures/replanning.png)
+![Clean reaches by planner](../results/figures/replanning.png)
 
 | Planner | Fixed, 0.24 m | Replan, 0.24 m | Fixed, 0.65 m | Replan, 0.65 m |
 |---|---:|---:|---:|---:|
@@ -81,7 +81,7 @@ On an idle machine one search takes about 0.045 s for A*, 0.004 s for RRT, 0.37 
 
 ### 6.2 Six methods
 
-![Clean reaches in three settings](results/figures/six_methods.png)
+![Clean reaches in three settings](../results/figures/six_methods.png)
 
 | Method | Benchmark start | Random starts | Quadrotor model |
 |---|---:|---:|---:|
@@ -96,7 +96,7 @@ Several methods sit at or near 60/60, so this benchmark cannot rank them. Even 6
 
 ### 6.3 Learned policies
 
-![Validation reach during training](results/figures/training_curves.png)
+![Validation reach during training](../results/figures/training_curves.png)
 
 All three training seeds of each algorithm produced a checkpoint reaching 30/30 validation cases. DQN's score swung sharply between evaluations. Both selected policies fly almost the same detour along the south-east edge whatever the obstacle seed, so they appear to have learned a safe corridor for this arena more than reactive avoidance. The corrected gradient was one of several simultaneous changes, and their separate contributions were not measured.
 
@@ -106,7 +106,7 @@ With 1,200 iterations in every arm, fixed routes and the original margin, clean 
 
 ### 6.5 Sensing without simulator IDs
 
-![Camera position error](results/figures/camera_error.png)
+![Camera position error](../results/figures/camera_error.png)
 
 On clean images the camera located every clearly visible obstacle, with a median error of 0.03 m. It found about a third of partly hidden ones, and a few of those positions were wrong by meters. Detection degraded sharply at 10% pixel noise. In flight, removing the IDs did not measurably change clean reaches (A* 54 to 56, RRT 50 to 51 with LiDAR and camera). The camera added nothing measurable beyond ID-free LiDAR.
 
@@ -123,7 +123,7 @@ The check, together with the avoidance and hold it enables, greatly reduced cont
 
 ### 6.7 Six methods on varied courses
 
-![Clean reaches on varied courses](results/figures/v3_six_methods.png)
+![Clean reaches on varied courses](../results/figures/v3_six_methods.png)
 
 | Method | Fixed route | Replanned |
 |---|---:|---:|
@@ -143,7 +143,7 @@ The policies that scored 60/60 in the original arena did not transfer. Training 
 
 ### 6.8 PPO guidance on varied courses
 
-![Routes found at each search budget](results/figures/v3_guidance.png)
+![Routes found at each search budget](../results/figures/v3_guidance.png)
 
 The planned primary outcome was routes found with 100 iterations. PPO guidance exceeded no guidance by 4.2 percentage points (95% interval 0.3 to 8.2), random directions by 22.6 (18.6 to 26.5) and the goal rule by 6.7 (3.3 to 10.1). This meets the criterion set in advance, though only just against no guidance. Three findings limit it:
 
@@ -153,7 +153,7 @@ The planned primary outcome was routes found with 100 iterations. PPO guidance e
 
 ### 6.9 Why flights stalled, and a fix
 
-![Clean reaches before and after the fix](results/figures/v4_avoidance.png)
+![Clean reaches before and after the fix](../results/figures/v4_avoidance.png)
 
 Of the 46 replanned planner flights that timed out in Section 6.7, 35 ended with the vehicle motionless between two static surfaces, each about 0.8 m away. The avoidance layer pushes back from 0.8 m, harder than the route pulls forward, while the planners accept 0.65 m of clearance. Planners therefore kept choosing gaps that the avoidance layer would not let the vehicle through. Removing the moving obstacles or the hold gate barely changed the outcome; weakening the push from static obstacles did.
 

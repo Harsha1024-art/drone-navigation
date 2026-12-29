@@ -72,4 +72,4 @@ if __name__ == '__main__':
     print('wall', round(time.time()-started))
     if a.output:
         from drone_nav.experiment import save
-        save(rows, a.output, {'arguments': vars(a), 'summary': by, 'flights': flights}, started)
+        save(rows, a.output, json.loads(json.dumps({'arguments': vars(a), 'summary': by, 'flights': flights}, default=lambda x: x.item() if hasattr(x, 'item') else str(x))), started)
