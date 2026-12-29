@@ -1,0 +1,44 @@
+{
+  "label": "New macOS reconstruction checkpoint",
+  "command": "PYTHONPATH=src .venv/bin/python scripts/train_v5.py --algorithm dqn --seed 81 --decisions 1600000",
+  "config": {
+    "algorithm": "dqn",
+    "seed": 81,
+    "decisions": 1600000,
+    "workers": 8,
+    "evals": 16,
+    "lr": 0.0003,
+    "entropy": 0.01
+  },
+  "decisions_run": 1600000,
+  "training_data": "arena courses with seeds (10000, 99999), random tasks on the boxhagen map",
+  "validation": "arena 7031-7060 and boxhagen missions 31-60, without the safety layer",
+  "selection": "best validation reach, then return",
+  "selected": {
+    "decisions": 1600000,
+    "train_return": 10.003081455920606,
+    "train_reach": 0.6133333333333333,
+    "val_arena_reach": 0.43333333333333335,
+    "val_city_reach": 0.4,
+    "val_crash": 0.06666666666666667,
+    "val_return": 10.670616228518236,
+    "wall_s": 1319.3
+  },
+  "final": {
+    "decisions": 1600000,
+    "train_return": 10.003081455920606,
+    "train_reach": 0.6133333333333333,
+    "val_arena_reach": 0.43333333333333335,
+    "val_city_reach": 0.4,
+    "val_crash": 0.06666666666666667,
+    "val_return": 10.670616228518236,
+    "wall_s": 1319.3
+  },
+  "curve": "results/training/dqn_v5_seed_81.csv",
+  "sha256": {
+    "models/dqn_v5_seed_81.npz": "de6c2f874edf5fa2dd55865521fbb1bb12823f8f671c8f45b89fdbe00b97dc2e",
+    "src/drone_nav/fast_env.py": "466822d23f709a354e18e9a2d9a7ace4ebb6ebea27ab3694f3ff3b276ca0e115",
+    "src/drone_nav/numpy_rl.py": "c214d9db48fc91afa581aabb9dd93232e642ed533155cc82eaead9de2db37d98",
+    "src/drone_nav/city.py": "67ecf9d6319c50c984681e75644f038fb0ded2a2efed9e267c3deed8a8d0295d"
+  }
+}

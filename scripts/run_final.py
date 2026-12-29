@@ -12,6 +12,7 @@ TESTS = {
     'v5_t5_point_force': (grid({'point force': {'vehicle': 'point_force'}}, METHODS, [(A, range(501, 551)), (K, upto(50))]), 8),
     'v5_t6_battery': (grid({'battery logic on': {'battery_j': 3300.}, 'battery logic off': {'battery_j': 3300., 'battery_guard': False}}, ['A*'], [(K, upto(50))]), 8),
     'v5_t7_speed': (grid({f'{u} m/s': {'speed': u} for u in (.8, 1.6, 2.2, 3.)}, ['A*'], [(K, upto(50)), (B, upto(50))]), 8),
+    'v5_t10_latency': (grid({'main': {}}, METHODS, [(A, range(501, 511)), (B, upto(10))]), 1),
     'v5_t8_random_guidance': (grid({'random guidance': {'guidance': 'uniform'}}, ['PPO-guided RRT*'], [(A, range(501, 601)), (K, upto(100)), (B, upto(50))]), 8)}
 
 

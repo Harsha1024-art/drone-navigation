@@ -70,7 +70,8 @@ class ForwardCamera:
 
     def image(self, data, p):
         f = np.array([math.cos(self.yaw), math.sin(self.yaw), 0]); self.camera.lookat[:] = p+.01*f; self.camera.azimuth = math.degrees(self.yaw); self.camera.elevation = 0
-        self.renderer.update_scene(data, self.camera, self.option); rgb = self.renderer.render()
+        self.renderer.update_scene(data, self.camera, self.option); rgb = np.zeros((self.HEIGHT, self.WIDTH, 3), np.uint8); self.renderer.render(out=rgb)
+        if not rgb[::24, ::32].any(): raise RuntimeError('the camera returned no image')
         if self.noise.pixel_std: rgb = np.clip(rgb+self.rng.normal(0, 255*self.noise.pixel_std, rgb.shape), 0, 255).astype(np.uint8)
         self.last = rgb; return rgb
 

@@ -34,6 +34,7 @@ Time limit: 3 times the reference route at 1.15 m/s, plus 20 s. Both vehicles, a
 | T6 | Battery logic | A*, Kollwitz 1-50, 3.3 kJ battery, logic on and off |
 | T7 | Energy and speed | A*, 0.8, 1.6, 2.2 and 3.0 m/s; Kollwitz 1-50 and busy 1-50 |
 | T8 | Does PPO guidance beat random guidance at equal iterations? | PPO-guided RRT* with random directions, T1 and T2 missions |
+| T10 | Computing time | 7 methods, arena 501-510 and busy 1-10, one flight at a time |
 | T9 | Prediction error | arena 501-540, Kollwitz 1-20, busy 1-20, scored against true positions |
 
 ## Main comparisons
@@ -41,7 +42,7 @@ Time limit: 3 times the reference route at 1.15 m/s, plus 20 s. Both vehicles, a
 1. **Prediction (T2 and T3).** Clean completion with prediction minus without, same missions. Supported if the 95% bootstrap interval over missions excludes zero.
 2. **Prediction error (T9).** 1 s position error of the Kalman prediction minus "the object stays where it is", for tracked objects in line of sight, with whole missions resampled. Reported per environment.
 3. **Methods (T1 and T2).** Clean completion with 95% Wilson intervals, and paired exact McNemar tests against the method with the most clean flights over T1 and T2 together, Holm-corrected over the six comparisons. No method is called best unless its paired difference from each other method excludes zero.
-4. **Selection rule.** Take the methods whose clean completion over T1 and T2 is within 3 points of the highest. Among them choose the lowest mean planning time, provided the 95th percentile stays under the 1 s replanning period.
+4. **Selection rule.** Take the methods whose clean completion over T1 and T2 is within 3 points of the highest. Among them choose the lowest mean planning time in T10, provided its 95th percentile stays under the 1 s replanning period.
 5. **PPO guidance (T8).** Paired difference in clean completion, energy and path length against random guidance and against plain RRT*.
 
 Everything else is descriptive. Secondary p values are not corrected. All failures are listed.

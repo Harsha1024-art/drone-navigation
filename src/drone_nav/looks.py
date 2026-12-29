@@ -35,8 +35,8 @@ def _facades():
                 elif (i+k) % 3 == 0: d.rectangle((x+44, 34, x+88, 127), fill=(78, 56, 44)); d.rectangle((x+50, 42, x+82, 70), fill=(120, 134, 140))
                 else: d.rectangle((x+16, 34, x+112, 112), fill=trim); d.rectangle((x+22, 40, x+106, 106), fill=(66, 82, 94)); d.polygon([(x+22, 106), (x+22, 64), (x+62, 106)], fill=(104, 124, 138))
             d.rectangle((0, 0, 255, 5 if kind == 'up' else 12), fill=dark if kind == 'up' else trim); a = np.asarray(im).astype(int)+rng.normal(0, 4, (128, 256, 1)).astype(int); out[f'{kind}{i}.png'] = _png(Image.fromarray(np.clip(a, 0, 255).astype(np.uint8)))
-    leaf = np.random.default_rng(3); a = np.zeros((128, 128, 3), np.uint8)
-    for k, c in enumerate(((74, 112, 48), (58, 94, 40), (98, 132, 58))): a[leaf.random((128, 128)) < (1., .45, .22)[k]] = c
+    leaf = np.random.default_rng(3); a = np.zeros((64, 64, 3), np.uint8)
+    for k, c in enumerate(((66, 104, 42), (34, 66, 26), (122, 156, 70))): a[leaf.random((64, 64)) < (1., .4, .25)[k]] = c
     out['leaf.png'] = _png(Image.fromarray(a).resize((256, 256)).filter(ImageFilter.GaussianBlur(1.1))); return out
 
 
@@ -61,17 +61,17 @@ def _buildings(city, lo, hi):
     for n, (rings, h) in enumerate(city.buildings):
         allp = np.vstack(rings)
         if (allp.max(axis=0) < lo).any() or (allp.min(axis=0) > hi).any(): continue
-        style = (n*7+3) % len(PLASTER); c = allp.mean(axis=0); base = min(3.6, h)
+        style = (n*5+n//3) % len(PLASTER); c = allp.mean(axis=0); base = min(3.6, h)
         for part, z0, z1 in (('base', 0., base), ('up', base, h)):
             if z1-z0 < .3: continue
             V, T, F = [], [], []
             for r in rings:
                 for a, b in zip(r, np.roll(r, -1, axis=0)):
                     w = max(1, round(np.linalg.norm(b-a)/6.))*1. if np.linalg.norm(b-a) > 3 else np.linalg.norm(b-a)/6; rows = max(1, round((z1-z0)/3.2)) if part == 'up' else 1; k = len(V)
-                    V += [(*(a-c), z0), (*(b-c), z0), (*(b-c), z1), (*(a-c), z1)]; T += [(0, rows), (w, rows), (w, 0), (0, 0)]; F += [(k, k+1, k+2), (k, k+2, k+3), (k, k+2, k+1), (k, k+3, k+2)]
+                    V += 2*[(*(a-c), z0), (*(b-c), z0), (*(b-c), z1), (*(a-c), z1)]; T += 2*[(0, rows), (w, rows), (w, 0), (0, 0)]; F += [(k, k+1, k+2), (k, k+2, k+3), (k+4, k+6, k+5), (k+4, k+7, k+6)]
             assets.append(_mesh(f'b{n}{part}', V, T, F)); geoms.append(('mesh', f'b{n}{part}', c, f'm{part}{style}'))
         tri = _ears(rings[0]) if len(rings) == 1 else []
-        if tri: r = rings[0]-c; V = np.column_stack([r, np.full(len(r), h)]); assets.append(_mesh(f'b{n}roof', V, np.zeros((len(V), 2)), tri+[t[::-1] for t in tri])); geoms.append(('mesh', f'b{n}roof', c, 'roof'))
+        if tri: r = rings[0]-c; V = np.column_stack([r, np.full(len(r), h)]); assets.append(_mesh(f'b{n}roof', V, np.zeros((len(V), 2)), tri)); geoms.append(('mesh', f'b{n}roof', c, 'roof'))
     return assets, geoms
 
 
@@ -101,7 +101,7 @@ def _street(city, lo, hi):
     a = np.asarray(im.filter(ImageFilter.GaussianBlur(.6))).astype(int); a = a+np.random.default_rng(1).normal(0, 5, (size, size, 1)).astype(int); return _png(Image.fromarray(np.clip(a, 0, 255).astype(np.uint8))), span
 
 
-def _sphere(n=9, m=14): 
+def _sphere(n=17, m=28): 
     th = np.linspace(0, math.pi, n); ph = np.linspace(0, 2*math.pi, m, endpoint=False); v = [(0, 0, 1)]+[(math.sin(t)*math.cos(p), math.sin(t)*math.sin(p), math.cos(t)) for t in th[1:-1] for p in ph]+[(0, 0, -1)]; f = []
     for j in range(m): f.append((0, 1+j, 1+(j+1) % m)); q = 1+(n-3)*m; f.append((len(v)-1, q+(j+1) % m, q+j))
     for i in range(n-3):
@@ -114,7 +114,7 @@ def _trees(mission):
     for i, o in enumerate(mission._obstacles()):
         x, y, z = o.center
         if o.z_half is not None: body.append(f'<geom type="cylinder" pos="{x:.3f} {y:.3f} {z:.3f}" size="{o.radius:.3f} {z:.3f}" rgba=".36 .28 .22 1" {LOOKS}/>'); continue
-        rng = np.random.default_rng(int(abs(x*1000))+i); k = rng.normal(0, 1, (7, 3)); k /= np.linalg.norm(k, axis=1, keepdims=True); bump = np.exp(4.5*(v@k.T-1)).max(axis=1); q = v*(o.radius*(.76+.24*np.minimum(1, bump*1.05)))[:, None]
+        rng = np.random.default_rng(int(abs(x*1000))+i); k = rng.normal(0, 1, (16, 3)); k /= np.linalg.norm(k, axis=1, keepdims=True); bump = np.exp(9*(v@k.T-1)).max(axis=1); q = v*(o.radius*(.7+.3*np.minimum(1, bump*1.05)))[:, None]
         assets.append(_mesh(f't{i}', q, np.column_stack([q[:, 0]+q[:, 1], q[:, 2]+.5*q[:, 1]])*.55, f)); geoms.append((f't{i}', (x, y, z)))
     return assets, geoms, body
 
