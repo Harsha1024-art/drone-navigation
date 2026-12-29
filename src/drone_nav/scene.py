@@ -57,7 +57,7 @@ def mission_xml(mission, looks=None):
         city = load_map(mission.map_name); body = _walls(city, mission.bounds); size = 90
         for i, o in enumerate(mission._obstacles()):
             x, y, z = o.center; body += f'<geom name="tree_{i}" type="{"sphere" if o.z_half is None else "cylinder"}" pos="{x:.3f} {y:.3f} {z:.3f}" size="{o.radius:.3f} {o.z_half or 0:.3f}" {PHYSICS}/>'
-    if looks: assets, geoms = looks
+    if looks: assets, geoms = looks[:2]
     elif mission.kind == 'city':
         geoms = body.replace(PHYSICS, 'rgba=".72 .66 .58 1" '+LOOKS).replace(' name="', ' class="" name="v_').replace(' class=""', '')
     ground = f'<geom name="ground" type="plane" pos="{c[0]} {c[1]} 0" size="{size} {size} .1" {PHYSICS}/>'+('' if looks else f'<geom type="plane" pos="{c[0]} {c[1]} 0" size="{size} {size} .1" rgba=".62 .66 .62 1" {LOOKS}/>')

@@ -12,13 +12,14 @@ import numpy as np
 ROOT = Path(__file__).resolve().parents[1]; sys.path.insert(0, str(ROOT/'src'))
 from drone_nav.city import mission, trace
 from drone_nav.flight import Config, Flight
+from drone_nav.looks import mission_looks
 from drone_nav.sensing import FusionTracker
 SENSORS = {'lidar': ('lidar',), 'camera': ('camera',), 'fusion': ('lidar', 'camera')}; HORIZONS = (0., .5, 1., 2.); NEAR = 10.; MATCH = 1.2
 
 
 class Recorder(Flight):
     """A normal flight that also feeds three passive trackers and logs them."""
-    def __init__(self, m, cfg, tune): super().__init__(m, cfg); self.passive = {k: FusionTracker(m.static_distance, **tune) for k in SENSORS}; self.rows = []; self.false = {k: 0 for k in SENSORS}; self.samples = 0
+    def __init__(self, m, cfg, tune): super().__init__(m, cfg, looks=mission_looks(m)); self.passive = {k: FusionTracker(m.static_distance, **tune) for k in SENSORS}; self.rows = []; self.false = {k: 0 for k in SENSORS}; self.samples = 0
 
     def sense(self):
         found = []; camera = self.camera; detect = camera.detect

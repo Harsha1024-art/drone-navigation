@@ -31,7 +31,7 @@ def digest_inputs():
 def run(name, jobs, workers=8, notes='', summary=True):
     out = ROOT/f'results/{name}.csv'; part = ROOT/f'results/{name}.partial.jsonl'; started = time.time()
     if out.exists(): print(out, 'exists; not run again'); return
-    flight_code = {k: v for k, v in digest_inputs().items() if not k.endswith(('fast_env.py', 'looks.py', 'operator_app.py'))}; done = {}
+    flight_code = {k: v for k, v in digest_inputs().items() if not k.endswith(('fast_env.py', 'operator_app.py'))}; done = {}
     if part.exists():
         lines = [json.loads(x) for x in part.read_text().splitlines()]
         if lines and lines[0]['inputs'] != flight_code: raise SystemExit(f'{part} was started with different code, missions or models; move it away first')

@@ -6,3 +6,4 @@ results/raw/
 backups/
 *.partial.jsonl
 .cache/
+logs/

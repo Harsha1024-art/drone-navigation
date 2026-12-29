@@ -13,6 +13,7 @@ import numpy as np
 from .apf import PotentialField
 from .city import mission as load_mission
 from .energy import BATTERY_J, HOVER_W, Battery, power
+from .looks import mission_looks
 from .numpy_rl import DQN, PPO
 from .planning import AStar3D, PPOGuidedRRTStar, RRT3D, RRTStar3D
 from .replanning import length
@@ -27,7 +28,7 @@ ACTIONS = PPOGuidedRRTStar.ACTIONS
 DEGRADED = Noise(.09, .25, (.30, .30, .15), 20., .15, .06)
 SPEEDS = (1.15, 1.5, 2.)           # allowed cruise speeds for the battery logic, m/s
 DT, DECIDE, CAMERA, REPLAN = .01, 5, 10, 100       # seconds; the rest in physics ticks
-OUTCOMES = ('completed', 'completed_with_contact', 'timeout', 'ground_crash', 'battery_depleted', 'landed_low_battery', 'landed_after_contact')
+OUTCOMES = ('completed', 'completed_with_contact', 'timeout', 'ground_crash', 'battery_depleted', 'landed_low_battery', 'landed_after_contact', 'landed_by_operator')
 
 
 @dataclass(frozen=True)
@@ -130,12 +131,12 @@ class Navigator:
 
 class Flight:
     def __init__(self, mission, cfg=Config(), seed=0, label=None, looks=None, record=False, keep_camera=False):
-        self.mission = mission; self.cfg = cfg; self.label = label or mission.map_name or mission.kind; self.model = mujoco.MjModel.from_xml_string(mission_xml(mission, looks)); self.data = mujoco.MjData(self.model); name = lambda k, n: mujoco.mj_name2id(self.model, k, n); body = mujoco.mjtObj.mjOBJ_BODY
+        self.mission = mission; self.cfg = cfg; self.label = label or mission.map_name or mission.kind; self.model = mujoco.MjModel.from_xml_string(mission_xml(mission, looks), looks[2] if looks else {}); self.data = mujoco.MjData(self.model); name = lambda k, n: mujoco.mj_name2id(self.model, k, n); body = mujoco.mjtObj.mjOBJ_BODY
         self.uav = name(body, 'uav'); self.mocaps = [int(self.model.body_mocapid[name(body, f'mover_{i}')]) for i in range(len(mission.movers))]; self.mover_geoms = {name(mujoco.mjtObj.mjOBJ_GEOM, f'mover_geom_{i}') for i in range(len(mission.movers))}
         self.rng = np.random.default_rng([seed, mission.seed, 41]); self.noise = DEGRADED if cfg.degraded else Noise() if cfg.noisy else QUIET; angle = np.random.default_rng([mission.seed, 8]).uniform(0, 2*math.pi); self.wind = cfg.wind_n*np.array([math.cos(angle), math.sin(angle), 0.]); self.estimate = StateEstimate(self.noise, self.rng, DT*DECIDE); self.vehicle = VEHICLES[cfg.vehicle](1.); self.vehicle.reset()
         self.nav = Navigator(mission, cfg, mission.seed); self.tracker = FusionTracker(mission.static_distance); self.camera = ForwardCamera(self.model, self.noise, self.rng) if cfg.sensors in ('fusion', 'camera') or keep_camera else None
         self.shield = VelocityShield(); self.battery = Battery(cfg.battery_j); self.data.qpos[:3] = mission.start; self.data.qpos[3:7] = [1, 0, 0, 0]; self.place_movers()
-        self.tick = 0; self.mode = 'mission'; self.speed = cfg.speed; self.events = []; self.log_rows = [] if record else None; self.target = np.zeros(3); self.p = np.array(mission.start); self.v = np.zeros(3); self.ranges = np.full(len(RAYS), MAX_RANGE); self.tracks = []; self.intervening = False; self.static_points = np.zeros((0, 3)); self.landing_spot = None
+        self.tick = 0; self.mode = 'mission'; self.landing_reason = 'low battery'; self.speed = cfg.speed; self.events = []; self.log_rows = [] if record else None; self.target = np.zeros(3); self.p = np.array(mission.start); self.v = np.zeros(3); self.ranges = np.full(len(RAYS), MAX_RANGE); self.tracks = []; self.intervening = False; self.static_points = np.zeros((0, 3)); self.landing_spot = None
         self.path = [self.p.copy()]; self.travel = 0.; self.contact_steps = self.contact_events = self.static_events = self.mover_events = 0; self.touching = False; self.clear_static = self.clear_mover = math.inf; self.decide_times = []; self.outcome = None; self.reached = 0; self.leg_times = []; self.power_w = HOVER_W
         self.limit_s = cfg.time_factor*mission.reference_m/1.15+20; self.note('launched', f'{cfg.method}, {cfg.vehicle}, {len(mission.goals)} goal(s)')
 
@@ -178,6 +179,11 @@ class Flight:
         else: self.target = wanted
         self.decide_times.append(time.perf_counter()-started)
 
+    def abort(self, reason='operator'):
+        """Stop the mission and land nearby."""
+        if self.outcome or self.mode == 'landing': return
+        self.mode = 'landing'; self.landing_reason = reason; self.landing_spot = self.pick_spot(); self.note('operator stop', 'the operator ended the mission: landing')
+
     def check_battery(self):
         """Once a second: if the rest of the mission does not fit in the battery at this speed, fly
         faster (hover power dominates, so energy per metre falls with speed); if it does not fit at
@@ -186,7 +192,7 @@ class Flight:
         if need(self.speed) <= usable: return
         for u in SPEEDS:
             if u > self.speed and need(u) <= usable: self.speed = u; self.note('saving energy', f'{self.battery.left/1000:.1f} kJ left: speeding up to {u} m/s'); return
-        if self.speed < SPEEDS[-1] and need(SPEEDS[-1]) <= 1.15*usable: self.speed = SPEEDS[-1]; return
+        if self.speed < SPEEDS[-1] and need(SPEEDS[-1]) <= 1.15*usable: self.speed = SPEEDS[-1]; self.note('saving energy', f'{self.battery.left/1000:.1f} kJ left: speeding up to {self.speed} m/s, may still have to land early'); return
         if need(self.speed) > 1.15*usable: self.mode = 'landing'; self.landing_spot = self.pick_spot(); self.note('low battery', f'{self.battery.left/1000:.1f} kJ left, about {need(self.speed)/1000:.1f} kJ needed: landing')
 
     def pick_spot(self):
@@ -231,7 +237,7 @@ class Flight:
             if self.log_rows is not None and self.tick % 10 == 0: self.log_rows.append(self.telemetry(p))
         if ground or p[2] < .22 or not np.isfinite(p).all():
             if self.battery.empty: self.finish('battery_depleted', 'battery ran out in the air')
-            elif self.mode == 'landing' and self.data.qvel[2] > -1.: self.finish('landed_after_contact' if self.contact_events else 'landed_low_battery', 'landed early on a low battery; mission not completed')
+            elif self.mode == 'landing' and self.data.qvel[2] > -1.: self.finish('landed_after_contact' if self.contact_events else 'landed_by_operator' if self.landing_reason == 'operator' else 'landed_low_battery', f'landed early ({self.landing_reason}); mission not completed')
             else: self.finish('ground_crash', 'hit the ground')
         elif self.mode == 'mission' and np.linalg.norm(p-self.nav.goal) < self.cfg.goal_radius:
             self.reached += 1; self.leg_times.append(round(self.time, 2)); self.note('viewpoint', f'reached goal {self.reached} of {len(self.mission.goals)}')
@@ -247,7 +253,7 @@ class Flight:
     def result(self):
         t = np.array(self.nav.plan_times or [0.]); d = np.array(self.decide_times); q = np.array(self.data.xpos[self.uav])
         return {'method': self.cfg.method, 'environment': self.label, 'seed': self.mission.seed, 'vehicle': self.cfg.vehicle, 'outcome': self.outcome, 'clean': self.outcome == 'completed', 'goals_reached': self.reached, 'goals': len(self.mission.goals),
-                'contact_steps': int(self.contact_steps), 'contact_events': int(self.contact_events), 'static_contact_events': int(self.static_events), 'mover_contact_events': int(self.mover_events), 'min_static_clearance_m': round(self.clear_static, 3), 'min_mover_clearance_m': round(self.clear_mover, 3),
+                'contact_steps': int(self.contact_steps), 'contact_events': int(self.contact_events), 'static_contact_events': int(self.static_events), 'mover_contact_events': int(self.mover_events), 'min_static_clearance_m': round(min(self.clear_static, 99.), 3), 'min_mover_clearance_m': round(min(self.clear_mover, 99.), 3),
                 'final_speed_mps': self.speed, 'path_length_m': round(self.travel, 2), 'time_s': round(self.time, 2), 'reference_m': round(self.mission.reference_m, 2), 'movers': len(self.mission.movers), 'energy_j': round(self.battery.used, 1), 'mean_power_w': round(self.battery.used/max(self.time, .01), 1), 'battery_left_j': round(self.battery.left, 1),
                 'plan_count': len(self.nav.plan_times), 'plan_mean_s': round(float(t.mean()), 4), 'plan_p95_s': round(float(np.quantile(t, .95)), 4), 'plan_max_s': round(float(t.max()), 4), 'plan_failures': self.nav.plan_failures, 'routes_adopted': self.nav.adopted, 'min_margin_used_m': min(self.nav.margins, default=''),
                 'decide_mean_ms': round(1000*float(np.median(d)), 3), 'shield_interventions': self.shield.interventions, 'shield_infeasible': self.shield.infeasible, 'final_position': np.round(q, 2).tolist()}
@@ -262,4 +268,4 @@ class Flight:
 
 def fly(kind, seed, **config):
     """kind: 'arena', or a map name. The same arguments always give the same flight."""
-    return Flight(load_mission(kind, seed), Config(**config), label=kind).run()
+    m = load_mission(kind, seed); return Flight(m, Config(**config), label=kind, looks=mission_looks(m)).run()
