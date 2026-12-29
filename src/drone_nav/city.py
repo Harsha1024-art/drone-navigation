@@ -8,7 +8,7 @@ Physics and looks are kept apart: collision and LiDAR geometry is in geom group 
 drawn only for the camera and the viewer is in group 2 and cannot be touched or sensed by LiDAR.
 """
 from __future__ import annotations
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 import json, math
 from functools import lru_cache
 from pathlib import Path
@@ -206,15 +206,16 @@ class Mission:
         return np.minimum(d, w.city.building_distance(pts))
 
 
-def consistent_movers(rng, static, near, start, goals, count, radius=.35, horizon_s=300., spread=2., length=(3., 12.), speed=(.4, 1.6), hovering=0):
+def consistent_movers(rng, static, near, start, goals, count, radius=.35, horizon_s=300., spread=2., length=(3., 12.), speed=(.4, 1.6), hovering=0, meet=None):
     """Movers whose whole path is clear of static geometry and of every other mover, for all of horizon_s."""
     t = np.arange(0, horizon_s, .05); movers, tracks = [], []; gap = static(radius+.25)
     for _ in range(4000):
         if len(movers) == count: return tuple(movers)
-        c = near[rng.integers(len(near))]+rng.uniform([-spread, -spread, -.8], [spread, spread, .8]); hover = len(movers) < hovering
+        pick = int(rng.integers(len(near))); c = near[pick]+rng.uniform([-spread, -spread, -.8], [spread, spread, .8])*(1 if meet is None else [.15, .15, .4]); hover = len(movers) < hovering
         ang = rng.uniform(0, 2*math.pi); d = np.array([math.cos(ang), math.sin(ang), rng.uniform(-.15, .15)])*rng.uniform(*length)/2*(not hover)
         if not gap.edge_free(c-d, c+d): continue
         peak = rng.uniform(*speed); m = Shuttle(tuple(c-d), tuple(c+d), float(math.pi*2*np.linalg.norm(d)/peak) if not hover else 1., float(rng.uniform(0, 2*math.pi)), radius)
+        if meet is not None and not hover: m = replace(m, phase=float((-2*math.pi*(meet[pick]+rng.normal(0, .7))/m.period) % (2*math.pi)))
         path = m.at(t); early = path[:80]
         if np.linalg.norm(early-start, axis=1).min() < 2.5: continue
         if hover and min(np.linalg.norm(c-g) for g in [start, *goals]) < 2.5: continue
@@ -271,6 +272,20 @@ def make_arena(seed):
     return Mission('arena', int(seed), tuple(start), (tuple(goal),), movers, bounds, float(sum(np.linalg.norm(b-a) for a, b in zip(route, route[1:]))), pillars=base.pillars)
 
 
+def make_busy(seed, map_name):
+    """The same mission with 8-11 movers timed to cross the shortest route when the vehicle would be there.
+
+    A stress test: each crossing point lies on the route and is passed at 0.8-2.0 m/s at the moment a
+    vehicle flying that route at 1.15 m/s arrives, give or take 0.7 s.
+    """
+    m = mission(map_name, seed); rng = np.random.default_rng([seed, 6, 2]); w = m.world((), .8); points = [np.array(m.start)]+[np.array(g) for g in m.goals]
+    route = _densify([q for a, b in zip(points, points[1:]) for q in AStar3D(w, spacing=1.).plan(a, b)]); when = np.r_[0, np.cumsum(np.linalg.norm(np.diff(route, axis=0), axis=1))]/1.15; count = int(rng.integers(8, 12))
+    while True:
+        movers = consistent_movers(rng, lambda r: m.world((), r), route[5:], points[0], m.goals, count, length=(3., 10.), speed=(.8, 2.), hovering=1, meet=when[5:])
+        if movers: return replace(m, movers=movers, _static={})
+        count -= 1
+
+
 def to_json(m):
     plain = lambda v: v.tolist() if hasattr(v, 'tolist') else [plain(x) for x in v] if isinstance(v, (tuple, list)) else v
     return {k: plain(getattr(m, k)) for k in ('kind', 'seed', 'start', 'goals', 'bounds', 'reference_m', 'map_name', 'facades')} | {
@@ -293,4 +308,5 @@ def mission(kind, seed):
     """The saved mission if there is one (data/missions), otherwise generated from the seed."""
     saved = _saved(kind).get(str(seed))
     if saved: return from_json(saved)
+    if kind.endswith('-busy'): return make_busy(seed, kind[:-5])
     return make_arena(seed) if kind == 'arena' else make_mission(seed, kind)

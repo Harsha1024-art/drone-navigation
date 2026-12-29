@@ -24,6 +24,7 @@ from .vehicle import VEHICLES
 METHODS = ('APF', 'A*', 'RRT', 'RRT*', 'DQN', 'PPO', 'PPO-guided RRT*')
 PLANNERS = ('A*', 'RRT', 'RRT*', 'PPO-guided RRT*')
 ACTIONS = PPOGuidedRRTStar.ACTIONS
+DEGRADED = Noise(.09, .25, (.30, .30, .15), 20., .15, .06)
 DT, DECIDE, CAMERA, REPLAN = .01, 5, 10, 100       # seconds; the rest in physics ticks
 OUTCOMES = ('completed', 'completed_with_contact', 'timeout', 'ground_crash', 'battery_depleted', 'landed_low_battery', 'landed_after_contact')
 
@@ -34,6 +35,7 @@ class Config:
     vehicle: str = 'quadrotor'
     sensors: str = 'fusion'          # fusion, lidar, camera, or truth (privileged, for comparison only)
     noisy: bool = True
+    degraded: bool = False           # 3x sensor and position error, 25% LiDAR dropout
     predict: bool = True             # False: planner and shield treat tracked objects as standing still
     shield: bool = True
     speed: float = 1.15
@@ -45,6 +47,9 @@ class Config:
     dqn_model: str = 'models/dqn_v5.npz'
     ppo_model: str = 'models/ppo_v5.npz'
     goal_radius: float = .5
+    apf_gain: float = .35
+    apf_reach: float = 2.
+    wind_n: float = 0.               # peak horizontal force in newtons; gusts swing between 20% and 100% of it. The navigator is not told
     battery_j: float = BATTERY_J
     battery_guard: bool = True
     time_factor: float = 3.
@@ -77,7 +82,7 @@ class Navigator:
     """Turns estimates into a requested heading. Holds no simulator handle."""
     def __init__(self, mission, cfg, seed):
         self.m = mission; self.cfg = cfg; self.seed = seed; self.kind = cfg.method; self.city = mission.kind == 'city'; self.goal_index = 0
-        self.route = []; self.route_index = 1; self.route_margin = None; self.margins = []; self.plan_times = []; self.plan_failures = self.adopted = 0; self.apf = PotentialField(); self.held = None; self.z_limits = mission.bounds[2]
+        self.route = []; self.route_index = 1; self.route_margin = None; self.margins = []; self.plan_times = []; self.plan_failures = self.adopted = 0; self.apf = PotentialField(cfg.apf_gain, cfg.apf_reach); self.held = None; self.z_limits = mission.bounds[2]
         self.agent = _agent(DQN, cfg.dqn_model) if self.kind == 'DQN' else _agent(PPO, cfg.ppo_model) if self.kind == 'PPO' or (self.kind == 'PPO-guided RRT*' and cfg.guidance == 'ppo') else None
 
     @property
@@ -123,10 +128,10 @@ class Navigator:
 
 
 class Flight:
-    def __init__(self, mission, cfg=Config(), seed=0, looks=None, record=False, keep_camera=False):
-        self.mission = mission; self.cfg = cfg; self.model = mujoco.MjModel.from_xml_string(mission_xml(mission, looks)); self.data = mujoco.MjData(self.model); name = lambda k, n: mujoco.mj_name2id(self.model, k, n); body = mujoco.mjtObj.mjOBJ_BODY
+    def __init__(self, mission, cfg=Config(), seed=0, label=None, looks=None, record=False, keep_camera=False):
+        self.mission = mission; self.cfg = cfg; self.label = label or mission.map_name or mission.kind; self.model = mujoco.MjModel.from_xml_string(mission_xml(mission, looks)); self.data = mujoco.MjData(self.model); name = lambda k, n: mujoco.mj_name2id(self.model, k, n); body = mujoco.mjtObj.mjOBJ_BODY
         self.uav = name(body, 'uav'); self.mocaps = [int(self.model.body_mocapid[name(body, f'mover_{i}')]) for i in range(len(mission.movers))]; self.mover_geoms = {name(mujoco.mjtObj.mjOBJ_GEOM, f'mover_geom_{i}') for i in range(len(mission.movers))}
-        self.rng = np.random.default_rng([seed, mission.seed, 41]); self.noise = Noise() if cfg.noisy else QUIET; self.estimate = StateEstimate(self.noise, self.rng, DT*DECIDE); self.vehicle = VEHICLES[cfg.vehicle](1.); self.vehicle.reset()
+        self.rng = np.random.default_rng([seed, mission.seed, 41]); self.noise = DEGRADED if cfg.degraded else Noise() if cfg.noisy else QUIET; angle = np.random.default_rng([mission.seed, 8]).uniform(0, 2*math.pi); self.wind = cfg.wind_n*np.array([math.cos(angle), math.sin(angle), 0.]); self.estimate = StateEstimate(self.noise, self.rng, DT*DECIDE); self.vehicle = VEHICLES[cfg.vehicle](1.); self.vehicle.reset()
         self.nav = Navigator(mission, cfg, mission.seed); self.tracker = FusionTracker(mission.static_distance); self.camera = ForwardCamera(self.model, self.noise, self.rng) if cfg.sensors in ('fusion', 'camera') or keep_camera else None
         self.shield = VelocityShield(); self.battery = Battery(cfg.battery_j); self.data.qpos[:3] = mission.start; self.data.qpos[3:7] = [1, 0, 0, 0]; self.place_movers()
         self.tick = 0; self.mode = 'mission'; self.events = []; self.log_rows = [] if record else None; self.target = np.zeros(3); self.p = np.array(mission.start); self.v = np.zeros(3); self.ranges = np.full(len(RAYS), MAX_RANGE); self.tracks = []; self.intervening = False; self.static_points = np.zeros((0, 3)); self.landing_spot = None
@@ -199,6 +204,7 @@ class Flight:
         else:
             self.vehicle.apply(self.data, self.uav, self.target, DT)
             rotors = self.vehicle.rotors if hasattr(self.vehicle, 'rotors') else np.full(4, np.linalg.norm(self.data.xfrc_applied[self.uav, :3])/4); self.power_w = power(rotors, float(self.data.qvel[2])); self.battery.draw(self.power_w, DT)
+        if self.cfg.wind_n: self.data.xfrc_applied[self.uav, :3] += self.wind*(.75+.25*math.sin(2*math.pi*self.time/3.7)*math.sin(2*math.pi*self.time/1.3)*2)/1.25
         mujoco.mj_step(self.model, self.data); self.tick += 1; self.score_tick(); return self.outcome is None
 
     def score_tick(self):
@@ -234,7 +240,7 @@ class Flight:
 
     def result(self):
         t = np.array(self.nav.plan_times or [0.]); d = np.array(self.decide_times); q = np.array(self.data.xpos[self.uav])
-        return {'method': self.cfg.method, 'environment': self.mission.map_name or self.mission.kind, 'seed': self.mission.seed, 'vehicle': self.cfg.vehicle, 'outcome': self.outcome, 'clean': self.outcome == 'completed', 'goals_reached': self.reached, 'goals': len(self.mission.goals),
+        return {'method': self.cfg.method, 'environment': self.label, 'seed': self.mission.seed, 'vehicle': self.cfg.vehicle, 'outcome': self.outcome, 'clean': self.outcome == 'completed', 'goals_reached': self.reached, 'goals': len(self.mission.goals),
                 'contact_steps': int(self.contact_steps), 'contact_events': int(self.contact_events), 'static_contact_events': int(self.static_events), 'mover_contact_events': int(self.mover_events), 'min_static_clearance_m': round(self.clear_static, 3), 'min_mover_clearance_m': round(self.clear_mover, 3),
                 'path_length_m': round(self.travel, 2), 'time_s': round(self.time, 2), 'reference_m': round(self.mission.reference_m, 2), 'movers': len(self.mission.movers), 'energy_j': round(self.battery.used, 1), 'mean_power_w': round(self.battery.used/max(self.time, .01), 1), 'battery_left_j': round(self.battery.left, 1),
                 'plan_count': len(self.nav.plan_times), 'plan_mean_s': round(float(t.mean()), 4), 'plan_p95_s': round(float(np.quantile(t, .95)), 4), 'plan_max_s': round(float(t.max()), 4), 'plan_failures': self.nav.plan_failures, 'routes_adopted': self.nav.adopted, 'min_margin_used_m': min(self.nav.margins, default=''),
@@ -250,4 +256,4 @@ class Flight:
 
 def fly(kind, seed, **config):
     """kind: 'arena', or a map name. The same arguments always give the same flight."""
-    return Flight(load_mission(kind, seed), Config(**config)).run()
+    return Flight(load_mission(kind, seed), Config(**config), label=kind).run()

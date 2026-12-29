@@ -1,0 +1,137 @@
+{
+  "label": "New macOS reconstruction result; not from the unavailable Windows project",
+  "data_file": "results/dev/stress.csv",
+  "command": "PYTHONPATH=src .venv/bin/python scripts/run_missions.py --workers 4 --name dev/stress --methods A* --arms {\"wind\":{\"wind_n\":1.5},\"degraded\":{\"degraded\":true},\"no_shield\":{\"shield\":false},\"no_prediction\":{\"predict\":false},\"truth\":{\"sensors\":\"truth\"}} --jobs boxhagen:1-6",
+  "case_defaults": {
+    "arm": "default",
+    "margin": 0.24,
+    "replan_period_s": null,
+    "obstacle_source": "truth",
+    "adoption": "improve",
+    "fresh_check": true,
+    "max_steps": 1600,
+    "random_start": false,
+    "varied_course": false,
+    "vehicle": "point_force",
+    "range_gate": false,
+    "track_timeout_s": null,
+    "rrt_iterations": 2500,
+    "rrt_star_iterations": 3500,
+    "hybrid_iterations": 1200,
+    "hybrid_policy": "ppo",
+    "hybrid_ray_model": "approximate",
+    "dqn_model": "models/dqn_seed_44.npz",
+    "ppo_model": "models/ppo_seed_44.npz",
+    "static_avoid_radius": 0.8,
+    "avoid_mode": "push",
+    "hold_gate": true,
+    "without_movers": false,
+    "policy_interval": 1,
+    "policy_mode": "argmax",
+    "perception": null
+  },
+  "config": {
+    "notes": "",
+    "config_defaults": {
+      "method": "RRT*",
+      "vehicle": "quadrotor",
+      "sensors": "fusion",
+      "noisy": true,
+      "degraded": false,
+      "predict": true,
+      "shield": true,
+      "speed": 1.15,
+      "margins": [
+        0.65,
+        0.45,
+        0.28
+      ],
+      "rrt_iterations": 2500,
+      "rrt_star_iterations": 1000,
+      "hybrid_iterations": 1000,
+      "guidance": "ppo",
+      "dqn_model": "models/dqn_v5.npz",
+      "ppo_model": "models/ppo_v5.npz",
+      "goal_radius": 0.5,
+      "apf_gain": 0.35,
+      "apf_reach": 2.0,
+      "wind_n": 0.0,
+      "battery_j": 41472.0,
+      "battery_guard": true,
+      "time_factor": 3.0
+    },
+    "arms": {
+      "wind": {
+        "wind_n": 1.5
+      },
+      "degraded": {
+        "degraded": true
+      },
+      "no_shield": {
+        "shield": false
+      },
+      "no_prediction": {
+        "predict": false
+      },
+      "truth": {
+        "sensors": "truth"
+      }
+    },
+    "inputs_sha256": {
+      "data/missions/arena.json": "3d51431e9422f2d5103d1231fbefda24f78326fe89a4934b84883e0f00261091",
+      "data/missions/boxhagen-busy.json": "1ef12aea724ce897efe1ffa5afcc6a0c9756d9325738e13b5bdc759d89493db8",
+      "data/missions/boxhagen.json": "038c7c2dc87528441477d9fa214c0bc79856c664e6c9f9b4872f9ac934819d01",
+      "data/missions/kollwitz-busy.json": "318e138aeacfb4e09e4e0a6b684ed5868112bcbff3cb766ae95571938d68248a",
+      "data/missions/kollwitz.json": "fa2ffeab4bb883e88ad1dcb9710f2899900909022afa849bbcb42b5955230d37",
+      "src/drone_nav/__init__.py": "a15cf231ffd99c90803b1dc769d90cf60c7a0b5c2cdbffdb735d3c2089812712",
+      "src/drone_nav/apf.py": "9230549f7ddd75aeeb4536c1c2beffd54791ac310735793888ad079a415bdeae",
+      "src/drone_nav/camera.py": "9f3a52a0edee551f653a282d0e392bd86e9a1ecd80c807a0a2722df423006a7b",
+      "src/drone_nav/city.py": "879de9e599bd119e5ae8fef2f8251bffba8b745d5636cc8a49cb6b7ac1aae02a",
+      "src/drone_nav/energy.py": "88660021bd685dbfb008b9dd597bdfb3adbf7610ecf5a2c0b0bf74f469bb99eb",
+      "src/drone_nav/experiment.py": "c90dad278d4eacd0f49378feff1b18c5d0eb24e44f2cd60a2440c4443770d24b",
+      "src/drone_nav/flight.py": "6302ba0a557825d73ea4c4037fc16535a0604d0b096631b386779b6b37899286",
+      "src/drone_nav/layout.py": "3e004af2b87c39e3850e94e86859ea2926511d2d3d4c9c3e613cff0e8e4616c8",
+      "src/drone_nav/nav_env.py": "549bad0c0377e2b7ec0040634d3be81a2811e2d53bae3c977a244b321a04931e",
+      "src/drone_nav/numpy_rl.py": "c214d9db48fc91afa581aabb9dd93232e642ed533155cc82eaead9de2db37d98",
+      "src/drone_nav/perception.py": "2069041fc4121dd76e3ee4fa5846f9f3e119cf0f8926d9244e77784eb777ae73",
+      "src/drone_nav/pilot.py": "a30c65476a00c0801838f8f5051100e2111e93c4031f76ba3461ce728238890b",
+      "src/drone_nav/planning.py": "94338ca12226a680b93b4267519b6f25c4ad3552238d4676851969e295e9d377",
+      "src/drone_nav/replanning.py": "833e7b1ce95cdad914c281ced602ab735a3143b5934286df6205eb1e28a95ade",
+      "src/drone_nav/rl_env.py": "0b62b70e944bbc4d52b79c9f9dc0ad0223e11aa4d9f26eeaa022fedd3df505a7",
+      "src/drone_nav/safety.py": "82c17b0104e223e53c9f9c710ed04353663a7e68727c8bb9ba34f231b465399e",
+      "src/drone_nav/scenario.py": "0dc8a4823111e06a8efa529d2e7484dba1b29281c2db67c2bf406effb8d018f9",
+      "src/drone_nav/scene.py": "ac21d8354f0ef893e2cba6e41fc63332d84d04fe39d7306d8a436aa610d9f26b",
+      "src/drone_nav/sensing.py": "a63456f6b6d323690fdb1f70814418d3e99a3e836f5a024a271d588ea3967000",
+      "src/drone_nav/vehicle.py": "cf4aed3131ef42c07e1db105c081854ef65c49b5d941b5d72cc7c543d988e7a9"
+    }
+  },
+  "rows": 30,
+  "wall_time_s": 152.6,
+  "mujoco": "3.17.0",
+  "numpy": "2.5.5",
+  "machine": "arm64",
+  "sha256": {
+    "src/drone_nav/__init__.py": "a15cf231ffd99c90803b1dc769d90cf60c7a0b5c2cdbffdb735d3c2089812712",
+    "src/drone_nav/apf.py": "9230549f7ddd75aeeb4536c1c2beffd54791ac310735793888ad079a415bdeae",
+    "src/drone_nav/camera.py": "9f3a52a0edee551f653a282d0e392bd86e9a1ecd80c807a0a2722df423006a7b",
+    "src/drone_nav/city.py": "879de9e599bd119e5ae8fef2f8251bffba8b745d5636cc8a49cb6b7ac1aae02a",
+    "src/drone_nav/energy.py": "88660021bd685dbfb008b9dd597bdfb3adbf7610ecf5a2c0b0bf74f469bb99eb",
+    "src/drone_nav/experiment.py": "c90dad278d4eacd0f49378feff1b18c5d0eb24e44f2cd60a2440c4443770d24b",
+    "src/drone_nav/fast_env.py": "466822d23f709a354e18e9a2d9a7ace4ebb6ebea27ab3694f3ff3b276ca0e115",
+    "src/drone_nav/flight.py": "6302ba0a557825d73ea4c4037fc16535a0604d0b096631b386779b6b37899286",
+    "src/drone_nav/layout.py": "3e004af2b87c39e3850e94e86859ea2926511d2d3d4c9c3e613cff0e8e4616c8",
+    "src/drone_nav/nav_env.py": "549bad0c0377e2b7ec0040634d3be81a2811e2d53bae3c977a244b321a04931e",
+    "src/drone_nav/numpy_rl.py": "c214d9db48fc91afa581aabb9dd93232e642ed533155cc82eaead9de2db37d98",
+    "src/drone_nav/perception.py": "2069041fc4121dd76e3ee4fa5846f9f3e119cf0f8926d9244e77784eb777ae73",
+    "src/drone_nav/pilot.py": "a30c65476a00c0801838f8f5051100e2111e93c4031f76ba3461ce728238890b",
+    "src/drone_nav/planning.py": "94338ca12226a680b93b4267519b6f25c4ad3552238d4676851969e295e9d377",
+    "src/drone_nav/replanning.py": "833e7b1ce95cdad914c281ced602ab735a3143b5934286df6205eb1e28a95ade",
+    "src/drone_nav/rl_env.py": "0b62b70e944bbc4d52b79c9f9dc0ad0223e11aa4d9f26eeaa022fedd3df505a7",
+    "src/drone_nav/safety.py": "82c17b0104e223e53c9f9c710ed04353663a7e68727c8bb9ba34f231b465399e",
+    "src/drone_nav/scenario.py": "0dc8a4823111e06a8efa529d2e7484dba1b29281c2db67c2bf406effb8d018f9",
+    "src/drone_nav/scene.py": "ac21d8354f0ef893e2cba6e41fc63332d84d04fe39d7306d8a436aa610d9f26b",
+    "src/drone_nav/sensing.py": "a63456f6b6d323690fdb1f70814418d3e99a3e836f5a024a271d588ea3967000",
+    "src/drone_nav/vehicle.py": "cf4aed3131ef42c07e1db105c081854ef65c49b5d941b5d72cc7c543d988e7a9",
+    "models/uav_scene.xml": "d64f1adfec0a8a4302ada8379004098bda163939ec6070e384e36918e86eacd0"
+  }
+}
