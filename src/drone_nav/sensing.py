@@ -75,7 +75,7 @@ class ForwardCamera:
         self.last = rgb; return rgb
 
     def detect(self, rgb):
-        """(unit direction, range, touches border) of each magenta blob. Range comes from apparent size."""
+        """(unit direction, range, touches border, partly hidden) of each magenta blob. Range comes from apparent size."""
         x = rgb.astype(np.int16); r, g, b = x[..., 0], x[..., 1], x[..., 2]; m = (np.minimum(r, b)-g > 45) & (np.abs(r-b)*5 < 3*np.maximum(r, b)); todo = set(zip(*(q.tolist() for q in np.nonzero(m)))); out = []; self.boxes = []
         while todo:
             stack = [todo.pop()]; blob = []
@@ -86,7 +86,7 @@ class ForwardCamera:
             if len(blob) < self.MIN_PIXELS: continue
             a = np.array(blob); (y0, x0), (y1, x1) = a.min(axis=0), a.max(axis=0); cy, cx = (y0+y1)/2, (x0+x1)/2; edge = y0 == 0 or x0 == 0 or y1 == self.HEIGHT-1 or x1 == self.WIDTH-1
             u, v = (cx+.5-self.WIDTH/2)/self.focal, (cy+.5-self.HEIGHT/2)/self.focal; c, s = math.cos(self.yaw), math.sin(self.yaw); d = np.array([c+s*u, s-c*u, -v]); size = np.linalg.norm(d); half = max(y1-y0+1, x1-x0+1)/2/self.focal/size
-            rng = OBJECT_RADIUS/math.sin(min(half, 1.2)); out.append((d/size, rng, bool(edge))); self.boxes.append((int(x0), int(y0), int(x1), int(y1), rng))
+            rng = OBJECT_RADIUS/math.sin(min(half, 1.2)); w, h = x1-x0+1, y1-y0+1; out.append((d/size, rng, bool(edge), bool(max(w, h) > 1.35*min(w, h)+1))); self.boxes.append((int(x0), int(y0), int(x1), int(y1), rng))
         return out
 
     def close(self): self.renderer.close()
@@ -119,7 +119,8 @@ class FusionTracker:
     TIMEOUT_S = 1.
     CONFIRM = 3
 
-    def __init__(self, static_distance, accel=1.2, tolerance=.4):
+    def __init__(self, static_distance, accel=.4, tolerance=.4, repeat=4.):
+        self.repeat = repeat  # consecutive scans hit the same spots, so their errors are not independent
         self.static_distance = static_distance; self.accel = accel; self.tolerance = tolerance; self.items = {}; self.next = 0; self.unmapped = np.zeros((0, 3))
 
     def clusters(self, origin, ranges):
@@ -145,14 +146,19 @@ class FusionTracker:
         return best
 
     def lidar(self, origin, ranges, now):
-        used = set(); R = np.eye(3)*.14**2
-        for z in self.clusters(origin, ranges): self._apply(z, R, now, 'lidar', used)
+        used = set()
+        for z in self.clusters(origin, ranges): self._apply(z, self._spread(z-origin, .10, .08, .03)*self.repeat, now, 'lidar', used)
 
     def camera(self, origin, detections, now):
         used = set()
-        for d, rng, edge in detections:
-            if edge or rng > 16: continue
-            along, across = .15*rng, .012*rng+.08; R = np.eye(3)*across**2+np.outer(d, d)*(along**2-across**2); self._apply(origin+d*rng, R, now, 'camera', used)
+        for d, rng, edge, partial in detections:
+            if edge or rng > 10: continue
+            self._apply(origin+d*rng, self._spread(d*rng, (.4 if partial else .10)*rng, .06, .012)*self.repeat, now, 'camera', used)
+
+    @staticmethod
+    def _spread(rel, along, base, per_m):
+        """Covariance with one standard deviation along the line of sight and another across it."""
+        n = np.linalg.norm(rel)+1e-9; d = rel/n; across = math.hypot(base, per_m*n); return np.eye(3)*across**2+np.outer(d, d)*(along**2-across**2)
 
     def _apply(self, z, R, now, source, used):
         k = self._associate(z, R, used)
