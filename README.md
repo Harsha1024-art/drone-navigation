@@ -1,47 +1,47 @@
-# Drone Navigation Project
+# Drone navigation capstone
 
-Fresh reconstruction of a 3D UAV navigation capstone for Apple Silicon macOS. The missing Windows code, model weights, and experimental records cannot be recovered, so all results will be newly generated and clearly labeled.
+A simulated quadrotor that flies inspection routes among moving obstacles. It senses with noisy LiDAR and a camera, predicts how objects will move, avoids them, and can use any of seven navigation methods: A*, RRT, RRT*, an artificial potential field (APF), DQN, PPO, and RRT* guided by the PPO policy.
 
-## Simulator decision
+Everything is simulation (MuJoCo, on Apple silicon macOS). Nothing here shows that the system is ready for a real drone.
 
-MuJoCo is the initial backend: native macOS ARM Python wheels are available, with 3D physics, collision, camera rendering, and ray casting. AirSim's current Apple Silicon support is limited to source builds of SimLibs and a headless runtime; Unreal and rendered Blocks integration are not validated for Mac. Webots is a supported cross-platform alternative, but MuJoCo gives this project a compact, scriptable local path for physics and benchmark automation. The native runtime and RGB offscreen rendering are verified on this host.
+## Start the application
 
-## Methods
+Double-click `launch_app.command`, or run:
 
-A*, RRT, RRT*, DQN, PPO, and PPO-guided RRT*, all flown in one shared loop. DQN and PPO are compact NumPy implementations, so no PyTorch is needed. The hybrid queries a trained PPO policy during its search.
+```bash
+./launch_app.command
+```
 
-## Current evidence
+The first start sets up Python and needs the internet. See `docs/application_guide.md`.
 
-Runs reaching the goal with no contact, out of 60 matched cases (28 December 2026):
+## Main results
 
-| Method | Clean reaches |
-|---|---:|
-| A*, replanned | 60 |
-| RRT, replanned | 54 |
-| RRT*, replanned | 60 |
-| DQN | 60 |
-| PPO | 60 |
-| PPO-guided RRT*, replanned | 58 |
+Missions completed with no contact, on courses and a map not used in development (29 December 2026):
 
-That is one simulated arena with one goal. On 100 harder courses with varied starts, goals and obstacles, clean reaches out of 100 were:
+| Method | Arena (100) | Neighbourhood (100) | Busy (50) | All (250) |
+|---|---:|---:|---:|---:|
+| RRT* | 100 | 100 | 50 | 250 |
+| PPO-guided RRT* | 100 | 100 | 50 | 250 |
+| RRT | 98 | 100 | 50 | 248 |
+| A* | 99 | 100 | 48 | 247 |
+| PPO | 84 | 70 | 32 | 186 |
+| APF | 76 | 63 | 28 | 167 |
+| DQN | 53 | 35 | 20 | 108 |
 
-| Method | Clean reaches |
-|---|---:|
-| A*, replanned | 87 |
-| RRT, replanned | 89 |
-| RRT*, replanned | 85 |
-| DQN, trained on varied courses | 10 |
-| PPO, trained on varied courses | 50 |
-| PPO-guided RRT*, replanned | 90 |
+The top four cannot be ranked. On the busy missions, A* fell from 48 to 38 of 50 without movement prediction and to 30 without the safety check. PPO guidance made routes slightly shorter at about twice the planning time, with no measurable safety gain.
 
-Most planner failures came from the avoidance layer stopping the vehicle in narrow gaps. With that corrected, the planners reached 97 to 100 of 100 on a further set of unused courses, and PPO 79.
+## Where things are
 
-The planners are too close to rank. PPO guidance helped RRT* only at a very small iteration budget, not in flight. None of this is a safety guarantee or evidence of flight readiness.
+| | |
+|---|---|
+| `CAPSTONE_REPORT.md` | report |
+| `docs/v5_results.md`, `docs/v5_tables.md` | findings, failures and all tables |
+| `docs/v5_plan.md` | test plan, fixed before the test |
+| `docs/faculty_requirements.md` | requirement checklist with evidence |
+| `docs/v5_training.md` | how the policies were trained |
+| `docs/viva_questions.md` | likely questions |
+| `results/` | raw results of every flight, statistics, figures, final video |
+| `HANDOFF.md` | commands and things to know |
+| `docs/rounds_1_to_4_report.md` | earlier rounds |
 
-- `docs/v4_results.md`: why flights stalled, and the fix
-- `docs/v3_results.md`: varied courses and the PPO guidance test
-- `docs/v2_results.md`: original arena, including failures
-- `CAPSTONE_REPORT_DRAFT.md`: report
-- `HANDOFF.md`: commands and next steps
-- `PROJECT_STATUS.md`: status
-- `docs/pilot_results.md`: first round, superseded in part
+The original Windows project could not be recovered, and the AirSim study's files were not available. No number here comes from either. Map data © OpenStreetMap contributors, Open Database License.

@@ -1,5 +1,26 @@
 # Changelog
 
+## Final round, 29 December 2026
+
+### Added
+- One flight loop for seven methods and both vehicle models, using only simulated sensor data: LiDAR and camera fusion, movement prediction, a sampled safety check, wind and degraded sensors.
+- A neighbourhood environment from OpenStreetMap, with separate development and test maps, and an artificial potential field baseline.
+- An energy model with battery-aware speed and early landing.
+- PPO and DQN trained on sensor-based inputs, two seeds each.
+- An operator application in the browser, its launch script, tests and guide.
+- A test plan committed before the test, 3,850 scored flights, statistics, figures, failure traces, report, paper, slides and final video.
+
+### Found
+- RRT* and the hybrid completed 250 of 250 missions cleanly, RRT 248, A* 247, PPO 186, APF 167 and DQN 108.
+- Prediction and the safety check each prevent contact. The camera and PPO guidance showed no measurable safety benefit.
+- All ground crashes happened with the quadrotor, some after emergency commands.
+
+### Fixed
+- The prediction script failed while writing its settings file. It was corrected and run again with identical measurements.
+
+### Changed
+- The earlier report and handoff moved to `docs/rounds_1_to_4_report.md` and `docs/rounds_1_to_4_reproduce.md`.
+
 ## Fourth round, 28 December 2026
 
 ### Found

@@ -15,7 +15,7 @@ It knows noisy LiDAR ranges, noisy camera images, a drifting estimate of its own
 LiDAR returns that do not match the map are grouped into clusters. The camera finds coloured blobs and estimates range from their size. A Kalman filter with a constant-velocity model joins both and predicts the next two seconds. The camera's colour rule would not work on real objects; a real system needs a trained detector.
 
 **Why compare with "it stays where it is"?**
-A prediction is useful only if it beats the simplest guess. That guess is hard to beat for slow or turning objects.
+A prediction is useful only if it beats the simplest guess. Outdoors it does: 0.56 m against 0.74 m one second ahead. In the arena, where objects turn often, it does not (0.62 m each), and at two seconds it is worse.
 
 **What did reinforcement learning do here?**
 DQN and PPO each learned to choose a direction ten times a second from 33 sensor-based numbers. They are complete navigators on their own, and PPO also guides the hybrid's search.
@@ -24,7 +24,7 @@ DQN and PPO each learned to choose a direction ten times a second from 33 sensor
 The planner has the whole map and searches for a route every second. The policy sees 5 m around it, has no memory, and can fly only in six directions, so it can get stuck behind long buildings.
 
 **Is the hybrid your best method?**
-Use the measured answer in `docs/v5_results.md`. The planned test compared PPO guidance with random guidance at the same number of iterations, so that guidance itself is judged, not the extra computing.
+No, and the project does not claim it. It completed 250 of 250 missions cleanly, but so did plain RRT*. Its paths were about 1.4 m shorter than RRT* and 0.9 m shorter than with random guidance, at 2.2 times the planning time. The selection rule fixed before the test picks RRT, the fastest planner within 3 points of the top.
 
 **What does the safety check do?**
 Before each command it simulates the next two seconds for a set of candidate velocities and picks the one closest to the request that keeps clear of mapped surfaces and predicted obstacles. It is a sampled check with limited acceleration, not a mathematical guarantee.
@@ -46,3 +46,18 @@ None of its numbers are used here. Its files were not available, so its results 
 
 **What would a real flight need?**
 A detector trained on real images, real state estimation and wind handling, a flight controller, timing on the onboard computer, hardware-in-the-loop tests, then supervised low-altitude flights with a safety pilot, a kill switch, and compliance with India's Drone Rules (DGCA).
+
+**Does the camera help?**
+It kept 9 to 13 points more objects tracked between 6 and 10 m. In flight, LiDAR alone did just as well: 48 of 50 each. So the project claims better tracking at distance, not better safety.
+
+**Your planners got 250 of 250. Is that 100% safe?**
+No. It is 250 simulated missions, and that count still allows a true failure rate of about 1.5%. The same RRT* planner touched an object once when the sensors were made worse.
+
+**What goes wrong in the failed flights?**
+Objects that suddenly turn towards the drone, emergency commands the quadrotor cannot follow, and for the learned policies, getting trapped behind buildings. `docs/v5_results.md` lists the traced cases.
+
+**Is the PPO and DQN comparison fair?**
+Not as a ranking of algorithms. PPO trained for 2.4 million decisions and DQN for 1.6 million, with two seeds each. It shows how these two trained policies performed.
+
+**What would you improve first?**
+The safety check. It should model the quadrotor's real acceleration and tilt limits, because every ground crash happened with the quadrotor and none with the simplified vehicle.

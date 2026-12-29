@@ -26,7 +26,7 @@ This includes a rerun of all 90 first-round benchmark rows, which must match exa
 |---|---|---|
 | `data/missions/` | `scripts/make_missions.py` (already saved; do not overwrite) | minutes |
 | `models/*_v5*` | `docs/v5_training.md` | about 90 minutes |
-| `results/v5_t*.csv` | `scripts/run_final.py` (skips finished flights) | RUNTIME |
+| `results/v5_t*.csv` | `scripts/run_final.py` (skips finished flights) | about 2 h 50 min |
 | `results/v5_statistics.json`, `results/v5_summary.json`, `docs/v5_tables.md` | `scripts/analyze_v5.py` | under a minute |
 | `results/figures/v5_*.png` | `scripts/make_v5_figures.py` | seconds |
 | Final video | `docs/final_video.md` | about 10 minutes |

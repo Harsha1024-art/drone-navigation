@@ -12,7 +12,7 @@
 
 **3. The four route planners were far ahead of the rest, and cannot be separated from each other.** Clean flights out of 250: RRT* 250, PPO-guided RRT* 250, RRT 248, A* 247, PPO 186, APF 167, DQN 108. RRT* against PPO, APF and DQN: p < 0.001 after Holm correction. Against RRT and A*: p = 1.0 and 0.75. Equal counts do not prove equal methods; 250 of 250 is still compatible with a true rate of 98.5%.
 
-**4. The selection rule picks RRT, at an energy cost.** All four planners are within 3 points of the top. RRT plans fastest (5.8 ms on average, 95th percentile 46 ms, alone on the computer). Its routes are the longest, though: on missions both completed cleanly it used 1.03 kJ more than A* per mission (95% interval 0.94 to 1.13), about 26%. If energy matters more than computing time, A* is the better choice of the four. Its slowest search took 3.5 s, longer than the 1 s between searches.
+**4. The selection rule picks RRT, at an energy cost.** All four planners are within 3 points of the top. RRT plans fastest (5.8 ms on average, 95th percentile 46 ms, alone on the computer). Its routes are the longest, though: on missions both completed cleanly it used 1.03 kJ more than A* per mission (95% interval 0.94 to 1.13), about 29% more on the same missions. If energy matters more than computing time, A* is the better choice of the four. Its slowest search took 3.5 s, longer than the 1 s between searches.
 
 **5. PPO guidance gives shorter routes, not safer ones.** At equal iterations the hybrid had 250 clean flights, random guidance 249 and plain RRT* 250. Its paths were 0.87 m shorter than with random guidance (0.56 to 1.18) and 1.43 m shorter than plain RRT* (1.08 to 1.78), saving 0.11 kJ and 0.15 kJ. It needed 2.2 times the planning time of RRT* (172 ms against 77 ms). It was not tested at equal computing time, so this is not evidence that it is the better planner.
 
@@ -29,9 +29,9 @@
 
 Six planner failures were replayed with `scripts/trace_failures.py`; every replay matched its saved row.
 
-* **Sudden turns.** A* missions 5 and 14 (busy) and RRT* mission 23 (poor sensors): the object was tracked to within about 0.25 m but accelerated towards the drone. Contact came about 0.6 to 0.8 s after it began closing in, and the safety check found no safe option only 0.2 s before contact.
+* **Sudden turns.** A* missions 5 and 14 (busy) and RRT* mission 23 (poor sensors): the object was tracked to within about 0.25 m but accelerated towards the drone. Contact came 0.5 to 1.3 s after it began closing in, and the safety check found no safe option only 0.2 s before contact.
 * **Loss of control.** RRT arena courses 520 and 555, and the end of A* mission 14: after an emergency command the quadrotor lost height and did not recover. In all methods 21 of the 27 ground crashes of T1 had no contact before them. The safety check assumes the vehicle can follow its commands more closely than the quadrotor can.
-* **Stuck.** A* on arena course 584 stopped 0.25 m from a pillar and ran out of time.
+* **Stuck.** A* on arena course 584 stopped about 0.3 m from a pillar and ran out of time.
 * **PPO, DQN and APF** mostly ran out of time (61, 115 and 79 of 250). They see a few metres around them and have no memory, so buildings can trap them. DQN also crashed 27 times.
 
 ## Limits
