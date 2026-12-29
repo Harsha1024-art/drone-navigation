@@ -14,7 +14,7 @@ One flight loop (`src/drone_nav/flight.py`) for all methods and both vehicle mod
 | Neighbourhood, busy | Boxhagen, 1-20 | Kollwitz, 1-50 |
 | Arena | seeds 7001-7060, training 10000-99999 | seeds 501-600 |
 
-Settings were chosen on development missions only: tracker noise values, APF gain and reach, battery rules, policy checkpoints. The test missions were generated and saved before the plan, but none has been flown or looked at. The arena uses the course generator of rounds 3 and 4 with new seeds, so it is new courses of a known kind; the Kollwitz map is a new place.
+Policies: PPO seed 82 and DQN seed 81, the better of two seeds each by validation reach (`models/selected_v5.json`). Settings were chosen on development missions only: tracker noise values, APF gain and reach, battery rules, policy checkpoints. The test missions were generated and saved before the plan, but none has been flown or looked at. The arena uses the course generator of rounds 3 and 4 with new seeds, so it is new courses of a known kind; the Kollwitz map is a new place.
 
 ## Outcomes
 
@@ -46,5 +46,7 @@ Time limit: 3 times the reference route at 1.15 m/s, plus 20 s. Both vehicles, a
 5. **PPO guidance (T8).** Paired difference in clean completion, energy and path length against random guidance and against plain RRT*.
 
 Everything else is descriptive. Secondary p values are not corrected. All failures are listed.
+
+The computer flies eight missions at once, so only T10 is used for computing time.
 
 If the test reveals a bug that makes results wrong, the bug and the discarded files are reported, and the fix is tested on development missions before a rerun.

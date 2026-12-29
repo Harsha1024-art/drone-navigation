@@ -1,0 +1,53 @@
+{
+  "rule": "highest mean validation reach over arena and boxhagen, then return",
+  "ppo": {
+    "chosen": "ppo_v5_seed_82.json",
+    "candidates": {
+      "ppo_v5_seed_81.json": {
+        "decisions": 2400256,
+        "train_return": 12.76650695596998,
+        "train_reach": 0.71,
+        "val_arena_reach": 0.6666666666666666,
+        "val_city_reach": 0.5333333333333333,
+        "val_crash": 0.2,
+        "val_return": 16.601817488319362,
+        "wall_s": 1331.8
+      },
+      "ppo_v5_seed_82.json": {
+        "decisions": 2400256,
+        "train_return": 12.194891936299658,
+        "train_reach": 0.72,
+        "val_arena_reach": 0.8666666666666667,
+        "val_city_reach": 0.6,
+        "val_crash": 0.08333333333333333,
+        "val_return": 19.90941725816724,
+        "wall_s": 1207.4
+      }
+    }
+  },
+  "dqn": {
+    "chosen": "dqn_v5_seed_81.json",
+    "candidates": {
+      "dqn_v5_seed_81.json": {
+        "decisions": 1600000,
+        "train_return": 10.003081455920606,
+        "train_reach": 0.6133333333333333,
+        "val_arena_reach": 0.43333333333333335,
+        "val_city_reach": 0.4,
+        "val_crash": 0.06666666666666667,
+        "val_return": 10.670616228518236,
+        "wall_s": 1319.3
+      },
+      "dqn_v5_seed_82.json": {
+        "decisions": 1500160,
+        "train_return": 10.024150288968283,
+        "train_reach": 0.63,
+        "val_arena_reach": 0.5333333333333333,
+        "val_city_reach": 0.23333333333333334,
+        "val_crash": 0.0,
+        "val_return": 6.015691599322271,
+        "wall_s": 579.0
+      }
+    }
+  }
+}
