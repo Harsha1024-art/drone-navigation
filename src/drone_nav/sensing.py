@@ -47,7 +47,7 @@ class StateEstimate:
 
 def scan(model, data, body, noise, rng):
     n = len(RAYS); ids = np.full(n, -1, np.int32); dist = np.zeros(n)
-    mujoco.mj_multiRay(model, data, data.xpos[body].copy(), RAYS.ravel(), _PHYSICS, 1, body, ids, dist, None, n, MAX_RANGE)   # ids are discarded
+    mujoco.mj_multiRay(model, data, data.xpos[body].copy(), RAYS.ravel(), _PHYSICS, 1, body, ids, dist, None, n, mujoco.mjMAXVAL)   # ids are discarded. A cutoff of MAX_RANGE wrongly drops large walls
     r = np.where((dist < 0) | (dist > MAX_RANGE), MAX_RANGE, dist); hit = r < MAX_RANGE
     if noise.lidar_std: r = np.where(hit, np.clip(r+rng.normal(0, noise.lidar_std, n), .02, MAX_RANGE), r)
     if noise.lidar_dropout: r = np.where(rng.random(n) < noise.lidar_dropout, MAX_RANGE, r)

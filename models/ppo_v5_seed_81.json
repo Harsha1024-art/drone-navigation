@@ -1,0 +1,44 @@
+{
+  "label": "New macOS reconstruction checkpoint",
+  "command": "PYTHONPATH=src .venv/bin/python scripts/train_v5.py --algorithm ppo --seed 81",
+  "config": {
+    "algorithm": "ppo",
+    "seed": 81,
+    "decisions": 2400000,
+    "workers": 8,
+    "evals": 16,
+    "lr": 0.0003,
+    "entropy": 0.01
+  },
+  "decisions_run": 2400256,
+  "training_data": "arena courses with seeds (10000, 99999), random tasks on the boxhagen map",
+  "validation": "arena 7031-7060 and boxhagen missions 31-60, without the safety layer",
+  "selection": "best validation reach, then return",
+  "selected": {
+    "decisions": 2400256,
+    "train_return": 12.76650695596998,
+    "train_reach": 0.71,
+    "val_arena_reach": 0.6666666666666666,
+    "val_city_reach": 0.5333333333333333,
+    "val_crash": 0.2,
+    "val_return": 16.601817488319362,
+    "wall_s": 1331.8
+  },
+  "final": {
+    "decisions": 2400256,
+    "train_return": 12.76650695596998,
+    "train_reach": 0.71,
+    "val_arena_reach": 0.6666666666666666,
+    "val_city_reach": 0.5333333333333333,
+    "val_crash": 0.2,
+    "val_return": 16.601817488319362,
+    "wall_s": 1331.8
+  },
+  "curve": "results/training/ppo_v5_seed_81.csv",
+  "sha256": {
+    "models/ppo_v5_seed_81.npz": "220ddc0feb77896629da414049b59f6f488c15b862b1e49355bbeb6739518472",
+    "src/drone_nav/fast_env.py": "466822d23f709a354e18e9a2d9a7ace4ebb6ebea27ab3694f3ff3b276ca0e115",
+    "src/drone_nav/numpy_rl.py": "c214d9db48fc91afa581aabb9dd93232e642ed533155cc82eaead9de2db37d98",
+    "src/drone_nav/city.py": "0452293caa941579788667692a443da3cded588c4a7b109965edf0c75ce8e06f"
+  }
+}

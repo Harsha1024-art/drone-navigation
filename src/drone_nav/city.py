@@ -263,8 +263,8 @@ def make_mission(seed, map_name):
 
 def make_arena(seed):
     """The varied 12 m courses with the same pillars, start and goal, but with consistent movers."""
-    base = make_layout(seed); rng = np.random.default_rng([seed, 5, 99]); start, goal = np.asarray(base.start), np.asarray(base.goal); static = lambda m: CollisionWorld(base.pillars, vehicle_radius=m)
-    bounds = ((-5.7, 5.7), (-5.7, 5.7), (.35, 5.7)); route = AStar3D(static(.5)).plan(start, goal); count = len(base.movers)
+    base = make_layout(seed); rng = np.random.default_rng([seed, 5, 99]); start, goal = np.asarray(base.start), np.asarray(base.goal); static = lambda m: CollisionWorld(base.pillars, bounds=((-5.2, 5.2), (-5.2, 5.2), (.7, 5.2)), vehicle_radius=m)
+    bounds = ((-5.7, 5.7), (-5.7, 5.7), (.35, 5.7)); route = AStar3D(CollisionWorld(base.pillars, vehicle_radius=.5)).plan(start, goal); count = len(base.movers)
     while True:
         near = rng.uniform([-4., -4., 1.2], [4., 4., 2.8], (300, 3)); movers = consistent_movers(rng, static, near, start, (goal,), count, spread=.5, length=(1.5, 5.), speed=(.3, 1.2))
         if movers: break
