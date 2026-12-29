@@ -8,6 +8,7 @@
 - An energy model with battery-aware speed and early landing.
 - PPO and DQN trained on sensor-based inputs, two seeds each.
 - An operator application in the browser, its launch script, tests and guide.
+- Plain footage of four flights, `results/drone_flights.mp4`, made with `scripts/make_drone_video.py`.
 - A test plan committed before the test, 3,850 scored flights, statistics, figures, failure traces, report, paper, slides and final video.
 
 ### Found

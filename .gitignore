@@ -7,3 +7,4 @@ backups/
 *.partial.jsonl
 .cache/
 logs/
+results/drone_flights.mp4
