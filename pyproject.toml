@@ -5,13 +5,14 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "drone-navigation-project"
 version = "0.1.0"
-description = "Fresh 3D UAV navigation capstone reconstruction"
+description = "Simulated drone navigation among moving obstacles: sensing, prediction, seven navigation methods and a safety check"
 requires-python = ">=3.10"
 dependencies = [
   "mujoco>=3.3,<4",
   "numpy>=1.26",
   "gymnasium>=1.0",
   "matplotlib>=3.8",
+  "pillow>=10",
 ]
 
 [project.optional-dependencies]

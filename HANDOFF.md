@@ -18,7 +18,13 @@ It creates the Python environment if needed and opens the console in the browser
 PYTHONPATH=src .venv/bin/python -m unittest discover tests
 ```
 
-This includes a rerun of all 90 first-round benchmark rows, which must match exactly.
+36 tests, about 45 seconds. They include a rerun of all 90 first-round benchmark rows and three final-round flights, which must match exactly.
+
+Seven of them, in `tests/test_graphics.py`, draw camera pictures and need a logged-in macOS desktop session. A sandboxed assistant such as Codex, or a remote shell, cannot reach the desktop (`invalid CoreGraphics connection`). There the same command runs the other 29, says that the seven were not checked and ends with `OK (skipped=1)`. That is not a full pass. From Terminal, this runs the seven and fails if graphics are missing:
+
+```bash
+DRONE_REQUIRE_GRAPHICS=1 PYTHONPATH=src .venv/bin/python -m unittest discover tests -p test_graphics.py
+```
 
 ## Reproduce the final round
 
@@ -36,7 +42,8 @@ This includes a rerun of all 90 first-round benchmark rows, which must match exa
 ## Things to know
 
 - Tag `v5-plan` is the exact code, models, missions and test plan, committed before any test flight. Tag `round4-baseline` is the last state of the previous round.
-- Changing anything in `src/drone_nav/`, `models/*_v5*` or `data/missions/` makes the results describe different code. Start a new round with new names instead.
+- After the final round only `src/drone_nav/operator_app.py` changed (the Stop button, 30 December). It is not used by any test flight.
+- Changing anything else in `src/drone_nav/`, `models/*_v5*` or `data/missions/` makes the results describe different code. Start a new round with new names instead.
 - The Kollwitz missions and arena seeds 501-600 have now been flown. Use new ones for any further confirmatory test.
 - Planning times are valid only from test T10, which flew one mission at a time.
 - MuJoCo renderers must be closed before new ones are made in the same process.

@@ -1,5 +1,17 @@
 # Changelog
 
+## 30 December 2026
+
+### Fixed
+- Pressing Stop in the application could, rarely, end the flight in an error: landing began before a landing spot was chosen. The flight is now only changed from its own thread. The evaluated flight code and all results are unchanged.
+- Tests that do not need pictures no longer create a renderer, so they run without a macOS desktop session. Before, 9 of 29 tests failed there.
+- The application's tests no longer write to the user's flight log, and they report the application's own error at once instead of waiting two minutes.
+- `pyproject.toml` lists Pillow, which the code always needed.
+
+### Added
+- `tests/test_graphics.py`: seven labelled camera and rendering tests, with a strict mode.
+- Exact repeats of three saved final-round flights, a check of camera range and direction, a check that the application shows real pictures, and tests of its error report and Stop button.
+
 ## Final round, 29 December 2026
 
 ### Added

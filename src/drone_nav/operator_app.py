@@ -37,7 +37,7 @@ WIDTH, HEIGHT = 960, 540
 
 class Console:
     """Runs one mission at a time in its own thread and publishes its state."""
-    def __init__(self): self.lock = threading.Condition(); self.thread = None; self.flight = None; self.frames = {'chase': b'', 'onboard': b''}; self.serial = 0; self.state = {'status': 'idle'}; self.rate = 1.; self.setup = None; self.stop_now = False; self.id = 0
+    def __init__(self): self.lock = threading.Condition(); self.thread = None; self.flight = None; self.frames = {'chase': b'', 'onboard': b''}; self.serial = 0; self.state = {'status': 'idle'}; self.rate = 1.; self.setup = None; self.stop_now = False; self.land_now = False; self.id = 0
 
     def start(self, q):
         method, env, vehicle, condition, battery = q.get('method', 'RRT*'), q.get('environment', 'kollwitz'), q.get('vehicle', 'quadrotor'), q.get('condition', 'normal'), q.get('battery', 'full'); seed = int(q.get('seed', 1))
@@ -47,7 +47,7 @@ class Console:
         lo, hi = ENVIRONMENTS[env][1:]
         if not lo <= seed <= hi: raise ValueError(f'mission number must be {lo} to {hi}')
         rate = float(q.get('rate', 1)); self.cancel(); self.rate = max(.25, min(rate, 20.)); self.id += 1; self.setup = {'id': self.id, 'method': method, 'environment': env, 'environment_name': ENVIRONMENTS[env][0], 'seed': seed, 'vehicle': vehicle, 'condition': condition, 'battery': battery}
-        cfg = Config(method=method, vehicle=vehicle, battery_j=BATTERIES[battery][1], **CONDITIONS[condition][1]); self.state = {'status': 'preparing', 'setup': self.setup, 'events': []}; self.stop_now = False; self.thread = threading.Thread(target=self._run, args=(cfg, dict(self.setup)), daemon=True); self.thread.start(); return self.setup
+        cfg = Config(method=method, vehicle=vehicle, battery_j=BATTERIES[battery][1], **CONDITIONS[condition][1]); self.state = {'status': 'preparing', 'setup': self.setup, 'events': []}; self.stop_now = self.land_now = False; self.thread = threading.Thread(target=self._run, args=(cfg, dict(self.setup)), daemon=True); self.thread.start(); return self.setup
 
     def cancel(self):
         if self.thread and self.thread.is_alive(): self.stop_now = True; self.thread.join(20)
@@ -57,7 +57,7 @@ class Console:
             from .looks import mission_looks
             m = load_mission(setup['environment'], setup['seed']); f = Flight(m, cfg, label=setup['environment'], looks=mission_looks(m), keep_camera=True); chase = Chase(f); self.flight = f; wall = time.perf_counter(); shown = 0.; nxt = 0.
             while True:
-                alive = f.step()
+                self.land_now and f.abort(); alive = f.step()  # the flight is only ever changed from this thread
                 if f.time >= nxt or not alive:
                     nxt = f.time+max(.05, self.rate/15); self._publish(f, chase, setup); lag = (f.time-shown)/self.rate-(time.perf_counter()-wall)
                     if lag > 0: time.sleep(lag)
@@ -163,7 +163,7 @@ def handler(console):
             try:
                 if self.path == '/api/missions': return self.reply(console.start(q), code=201)
                 if self.path == '/api/stop':
-                    if console.flight and console.state.get('status') == 'flying': console.flight.abort()
+                    if console.flight and console.state.get('status') == 'flying': console.land_now = True
                     return self.reply({'ok': True})
                 if self.path == '/api/rate': console.rate = max(.25, min(float(q['rate']), 20.)); return self.reply({'rate': console.rate})
             except (ValueError, KeyError, TypeError) as e: return self.reply({'error': str(e)}, code=400)

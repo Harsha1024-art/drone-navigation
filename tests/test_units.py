@@ -67,28 +67,6 @@ class VariedCourses(unittest.TestCase):
         self.assertEqual(len(goals), 5)
 
 
-class Camera(unittest.TestCase):
-    def setUp(self):
-        self.sim = MujocoPilot(1, perception={}); self.data = self.sim.data; self.det = self.sim.sensors.detector
-
-    def tearDown(self): self.sim.sensors.close()
-
-    def place(self, *centers):
-        self.data.mocap_pos[self.sim.mocap], self.data.mocap_pos[self.sim.mocap2] = centers; mujoco.mj_forward(self.sim.model, self.data); return self.det.detect(self.data)
-
-    def test_two_visible_spheres(self):
-        truth = np.array([-1.5, -1.8, 1.4]), np.array([-1., .5, 2.])
-        for got, want in zip(self.place(*truth), truth): self.assertLess(np.linalg.norm(got-want), .12)
-
-    def test_hidden_or_absent_sphere_is_a_miss(self):
-        behind_pillar = np.array([.67, .82, 1.45])
-        self.assertIsNone(self.place(behind_pillar, (0, 0, -30))[0]); self.assertIsNone(self.place((-5., -5., 1.5), (0, 0, -30))[1])
-
-    def test_detector_uses_pixels_not_ids(self):
-        self.sim.model.geom('moving_body').rgba[:] = [.2, .2, .2, 1]  # same geometry and ID, no paint
-        self.assertIsNone(self.place((-1.5, -1.8, 1.4), (0, 0, -30))[0])
-
-
 class Flight(unittest.TestCase):
     def test_env_and_pilot_share_dynamics(self):
         class Fixed:

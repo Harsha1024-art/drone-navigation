@@ -1,12 +1,27 @@
-"""Checks of the integrated flight system. Development missions only."""
-import math, unittest
+"""Checks of the integrated flight system that need no graphics.
+
+Flights here use the LiDAR-only sensor setting, which creates no renderer. The same kind of
+checks with the camera are in test_graphics.py. All but the saved row use development missions.
+"""
+import csv, math, unittest
 from dataclasses import replace
 import numpy as np
 from drone_nav.city import CityWorld, Shuttle, from_json, load_map, make_arena, mission, to_json
 from drone_nav.energy import HOVER_W, Battery, power
 from drone_nav.flight import Config, Flight, fly
 from drone_nav.safety import VelocityShield
+from drone_nav.pilot import ROOT
 from drone_nav.sensing import FusionTracker, QUIET, RAYS, scan
+
+TIMINGS = ('plan_mean_s', 'plan_p95_s', 'plan_max_s', 'decide_mean_ms')  # depend on the computer, not on the flight
+
+
+def saved_row(table, **match):
+    with open(ROOT/f'results/{table}.csv') as f: rows = [r for r in csv.DictReader(f) if all(r[k] == str(v) for k, v in match.items())]
+    assert len(rows) == 1, (table, match, len(rows)); return {k: v for k, v in rows[0].items() if k != 'arm' and k not in TIMINGS}
+
+
+def without_timings(result): return {k: v if isinstance(v, str) else str(v) for k, v in result.items() if k not in TIMINGS}
 
 
 class Missions(unittest.TestCase):
@@ -36,21 +51,25 @@ class Geometry(unittest.TestCase):
 
 class Outcomes(unittest.TestCase):
     def straight(self, kind, seed, **change):
-        f = Flight(mission(kind, seed), Config(method='A*', shield=False, **change)); f.nav.replan = lambda p, t: setattr(f.nav, 'route', [p, f.nav.goal]) or False; return f, f.run()
+        f = Flight(mission(kind, seed), Config(method='A*', sensors='lidar', shield=False, **change)); f.nav.replan = lambda p, t: setattr(f.nav, 'route', [p, f.nav.goal]) or False; return f, f.run()
 
     def test_flying_into_a_wall_is_never_clean(self):
         hits = [self.straight('boxhagen', s)[1] for s in (1, 2, 4)]; self.assertTrue(any(r['static_contact_events'] for r in hits))
         for r in hits: self.assertFalse(r['clean'] and r['contact_events'])
 
     def test_contact_with_a_mover_is_recorded(self):
-        m = mission('arena', 7001); a, g = np.array(m.start), np.array(m.goal); c = a+(g-a)*.35; f = Flight(replace(m, movers=(Shuttle(tuple(c), tuple(c), 1., 0.),), pillars=(), _static={}), Config(method='A*', shield=False)); f.nav.replan = lambda p, t: setattr(f.nav, 'route', [p, f.nav.goal]) or False; r = f.run()
+        m = mission('arena', 7001); a, g = np.array(m.start), np.array(m.goal); c = a+(g-a)*.35; f = Flight(replace(m, movers=(Shuttle(tuple(c), tuple(c), 1., 0.),), pillars=(), _static={}), Config(method='A*', sensors='lidar', shield=False)); f.nav.replan = lambda p, t: setattr(f.nav, 'route', [p, f.nav.goal]) or False; r = f.run()
         self.assertGreater(r['mover_contact_events'], 0); self.assertNotEqual(r['outcome'], 'completed'); self.assertGreaterEqual(r['contact_steps'], r['contact_events'])
 
     def test_empty_battery_is_a_failure_and_the_guard_lands(self):
-        off, on = (fly('boxhagen', 8, method='A*', battery_j=2000, battery_guard=g) for g in (False, True)); self.assertEqual(off['outcome'], 'battery_depleted'); self.assertEqual(on['outcome'], 'landed_low_battery'); self.assertFalse(on['clean']); self.assertGreater(on['battery_left_j'], 0)
+        off, on = (fly('boxhagen', 8, method='A*', sensors='lidar', battery_j=2000, battery_guard=g) for g in (False, True)); self.assertEqual(off['outcome'], 'battery_depleted'); self.assertEqual(on['outcome'], 'landed_low_battery'); self.assertFalse(on['clean']); self.assertGreater(on['battery_left_j'], 0)
 
     def test_same_arguments_same_flight(self):
-        a, b = (fly('arena', 7004, method='RRT*') for _ in range(2)); skip = ('plan_mean_s', 'plan_p95_s', 'plan_max_s', 'decide_mean_ms'); self.assertEqual({k: v for k, v in a.items() if k not in skip}, {k: v for k, v in b.items() if k not in skip})
+        a, b = (fly('arena', 7004, method='RRT*', sensors='lidar') for _ in range(2)); self.assertEqual(without_timings(a), without_timings(b))
+
+    def test_saved_lidar_only_row_repeats(self):
+        """A final-round flight, compared in every column except computing times."""
+        self.assertEqual(without_timings(fly('kollwitz-busy', 2, method='A*', sensors='lidar')), saved_row('v5_t3_ablation', arm='LiDAR only', environment='kollwitz-busy', seed=2))
 
 
 class Parts(unittest.TestCase):

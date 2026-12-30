@@ -1,6 +1,6 @@
 # Project status
 
-Updated 29 December 2026. All results are from this macOS reconstruction in simulation.
+Updated 30 December 2026. All results are from this macOS reconstruction in simulation.
 
 | Area | State | Evidence |
 |---|---|---|
@@ -11,6 +11,7 @@ Updated 29 December 2026. All results are from this macOS reconstruction in simu
 | Energy, battery logic, speed | Done; modeled, not calibrated | `results/v5_t6_battery.csv`, `results/v5_t7_speed.csv` |
 | Application | Working on this Mac; clean start tested | `docs/clean_start.md` |
 | Report, paper, slides, video, viva questions | Done; paper needs the supervisor's review | `HANDOFF.md` |
+| Tests | 36 pass in a logged-in macOS session; 29 of them also run without graphics | `tests/`, `HANDOFF.md` |
 
 ## Unresolved
 
