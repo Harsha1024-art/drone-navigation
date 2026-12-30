@@ -11,6 +11,10 @@
 ### Added
 - `tests/test_graphics.py`: seven labelled camera and rendering tests, with a strict mode.
 - Exact repeats of three saved final-round flights, a check of camera range and direction, a check that the application shows real pictures, and tests of its error report and Stop button.
+- README for new readers, MIT licence for the code and a separate note on the OpenStreetMap data.
+
+### Changed
+- The paper draft is no longer part of the repository.
 
 ## Final round, 29 December 2026
 

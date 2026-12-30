@@ -11,7 +11,7 @@ Status on 29 December 2026, after the final round. "Verified" means shown in sim
 | 5 | Energy-efficient navigation across environments | Partial | `src/drone_nav/energy.py`, `results/v5_t6_battery.csv`, `results/v5_t7_speed.csv` | Compared across methods, speeds and environments, but energy is modeled and not calibrated against hardware |
 | 6 | Comparative evaluation against baselines | Verified in simulation | `docs/v5_plan.md`, `docs/v5_tables.md`, `results/v5_statistics.json` | The four planners cannot be separated |
 | 7 | Source, technical documentation, results, report | Verified | `src/`, `HANDOFF.md`, `docs/`, `results/`, `CAPSTONE_REPORT.md` | |
-| 8 | Research paper suitable for publication | Partial | `docs/research_paper.md` (live copy linked in `HANDOFF.md`) | Complete manuscript with real results and references. Not peer reviewed; needs author names, a venue's format and the supervisor's review |
+| 8 | Research paper suitable for publication | Partial | Draft kept outside this repository | Complete manuscript with real results and references. Not peer reviewed; needs author names, a venue's format and the supervisor's review |
 | + | Usable deployed application | Verified on this Mac | `launch_app.command`, `src/drone_nav/operator_app.py`, `docs/application_guide.md`, `docs/clean_start.md` | Runs locally on one computer; not hosted online |
 
 ## Future work, outside this project's claims
